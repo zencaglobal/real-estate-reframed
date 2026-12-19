@@ -202,7 +202,7 @@
     { id: "daily", label: "Daily conveniences", dest: ["daily", "school"] }, { id: "social", label: "Social / community access", dest: ["family"] },
     { id: "lifestyle", label: "Lifestyle and comfort" },
   ];
-  const GATE_LABELS = ["Acceptable", "Concern", "Potential disqualifier", "Not assessed"];
+  const GATE_LABELS = ["Acceptable", "Concern", "Potential disqualifier", "Not checked yet"];
 
   // Visible product heuristic for price-evidence quality (spec §10.1).
   const EVIDENCE_RULES = {
@@ -1265,7 +1265,7 @@
   const blank = (v) => v === null || v === undefined || v === "" || (Array.isArray(v) && !v.length);
 
   function gateOf(id, name, disq, conc, notes, notAssessed, rule) {
-    const label = notAssessed ? "Not assessed" : disq.length ? "Potential disqualifier" : conc.length ? "Concern" : "Acceptable";
+    const label = notAssessed ? "Not checked yet" : disq.length ? "Potential disqualifier" : conc.length ? "Concern" : "Acceptable";
     return { id, name, label, disq, conc, notes: notes || [], reasons: disq.concat(conc), rule };
   }
 
@@ -1369,7 +1369,7 @@
   // upside · C: the thesis disappoints. No probabilities — exposure only.
 
   function thesisScenarios(m, R) {
-    const live = (g) => g && g.label !== "Acceptable" && g.label !== "Not assessed";
+    const live = (g) => g && g.label !== "Acceptable" && g.label !== "Not checked yet";
     const constrained = live(R.access.gate) || live(R.water.gate);
     const defs = [
       { id: "A", name: "The area grows as you hope", desc: "Jobs, infrastructure and demand grow; homes here keep selling well; prices rise strongly.", appr: m.upside, src: "your upside case" },
@@ -1400,8 +1400,8 @@
     const tConc = [];
     if (tOpen) tConc.push(tOpen + " title or approval check" + (tOpen > 1 ? "s" : "") + " still being checked");
     if (tUnk) tConc.push(tUnk + " title or approval check" + (tUnk > 1 ? "s" : "") + " not checked yet");
-    const title = gateOf("title", "Title & approvals", tDisq, tConc, [], false,
-      "Potential disqualifier: any title or approval check marked 'problem found'. Concern: any check open or unverified. Acceptable: all resolved. The tool records status; it does not certify title.");
+    const title = gateOf("title", "Title & approvals", tDisq, tConc, [], items.length > 0 && tUnk === items.length,
+      "Potential disqualifier: any title or approval check marked 'problem found'. Concern: some checks done, others still open. Acceptable: all clear. Not checked yet: you haven't started on any of them. The tool records status; it does not certify title.");
 
     const base = R.stress.find((r) => r.id === "base");
     const cashIds = ["min_liquid", "max_outflow", "max_ds"];
@@ -1416,7 +1416,7 @@
     if (m.thesisCSurvive === "unsure") fConc.push("you are unsure your plans survive Scenario C");
     const finAssessed = cashRedLines(m) || fDisq.length > 0 || fConc.length > 0;
     const finance = gateOf("finance", "Financial survivability", fDisq, fConc, [], !finAssessed,
-      "Potential disqualifier: the base case breaches a cash-flow red line, the purchase needs more cash than you have, or you said you couldn't survive Scenario C. Concern: a stress scenario breaches a cash-flow red line, exiting under Scenario C needs other cash, or you're unsure about Scenario C. Not assessed until you set a cash-flow red line.");
+      "Potential disqualifier: the base case breaches a cash-flow red line, the purchase needs more cash than you have, or you said you couldn't survive Scenario C. Concern: a stress scenario breaches a cash-flow red line, exiting under Scenario C needs other cash, or you're unsure about Scenario C. Not checked yet until you set a limit on savings, monthly spending or EMIs.");
     return [title, R.access.gate, R.water.gate, finance];
   }
 
@@ -1531,7 +1531,7 @@
       const ST = { open: "being checked", unknown: "not checked yet", problem: "problem found" };
       const items = ex.items.filter((x) => x.status !== "resolved").map((x) => (x.short || x.label) + " (" + (ST[x.status] || "not checked yet") + ")");
       const shown = items.length <= 4 ? items.join("; ") : items.slice(0, 3).join("; ") + "; and " + (items.length - 3) + " more";
-      c.push({ pri: 1, text: (items.length === 1 ? "the one " + (m.uc ? "legal or project check" : "legal check") + " on your list that isn't cleared yet turns up a problem: " : "any of the " + items.length + (m.uc ? " legal or project checks" : " legal checks") + " on your list that aren't cleared yet turns up a problem: ") + shown + "." });
+      c.push({ pri: 1, text: (items.length === 1 ? "the one " + (m.uc ? "legal or project check" : "legal check") + " that isn't cleared yet turns up a problem: " : "any of the " + items.length + (m.uc ? " legal or project checks" : " legal checks") + " that aren't cleared yet turns up a problem: ") + shown + "." });
     }
     if (m.uc && R.uc && R.uc.breakEven !== null && isFinite(R.uc.breakEven))
       c.push({ pri: 1, text: (R.uc.breakEven === 0 ? "you value the lower price alone; even on time, the costs of waiting are more than you save against a similar ready home." : "possession slips beyond about " + months(R.uc.breakEven) + ": the costs of delay are then more than you save against a similar ready home" + (m.k.maxDelay !== null && R.uc.breakEven <= m.k.maxDelay ? ", inside the " + m.k.maxDelay + "-month delay you said you would accept" : "") + ".") });
@@ -1561,7 +1561,7 @@
     else if (m.moveRisk === "likely" || m.moveRisk === "plausible")
       c.push({ pri: 4, text: "the move you rate as " + m.moveRisk + " forces an early sale into whatever market exists then." });
     R.gates.filter((g) => g.id === "access" || g.id === "water").forEach((g) => {
-      if (g.label === "Potential disqualifier") c.push({ pri: 1, text: (g.id === "access" ? "access can't be relied on: " : "water can't be relied on: ") + list(g.disq) + ". No other strength in the profile offsets this." });
+      if (g.label === "Potential disqualifier") c.push({ pri: 1, text: (g.id === "access" ? "access can't be relied on: " : "water can't be relied on: ") + list(g.disq) + ". Strengths elsewhere can't make up for this." });
       else if (g.label === "Concern") c.push({ pri: 4, text: (g.id === "access" ? "the access you depend on fails you: " : "the water supply fails you: ") + g.conc.slice(0, 2).join("; ") + "." });
     });
     const tC = R.thesis.rows.find((x) => x.id === "C");
@@ -1635,10 +1635,10 @@
     const add = (k, t) => parts.push({ k, t });
     add("What it is", s1 + ".");
 
-    const gd = R.gates.filter((g) => g.label === "Potential disqualifier"), gc = R.gates.filter((g) => g.label === "Concern");
-    if (gd.length) add("Fundamental checks", list(gd.map((g) => g.name)) + (gd.length > 1 ? " are potential disqualifiers" : " is a potential disqualifier") + " (" + gd[0].disq[0] + "). Nothing else in this profile offsets " + (gd.length > 1 ? "them" : "it") + ".");
+    const gd = R.gates.filter((g) => g.label === "Potential disqualifier"), gc = R.gates.filter((g) => g.label === "Concern"), gu = R.gates.filter((g) => g.label === "Not checked yet");
+    if (gd.length) add("Fundamental checks", list(gd.map((g) => g.name)) + (gd.length > 1 ? " are potential disqualifiers" : " is a potential disqualifier") + " (" + gd[0].disq[0] + "). Strengths elsewhere can't make up for " + (gd.length > 1 ? "them" : "it") + ".");
     else if (gc.length === R.gates.length) add("Fundamental checks", "None is a potential disqualifier, but all four need attention.");
-    else if (gc.length) add("Fundamental checks", "None is a potential disqualifier. " + list(gc.map((g) => g.name)) + (gc.length > 1 ? " need" : " needs") + " attention.");
+    else if (gc.length || gu.length) add("Fundamental checks", (gu.length === R.gates.length ? "None has been checked yet." : [gu.length ? "" : "None is a potential disqualifier.", gc.length ? list(gc.map((g) => g.name)) + (gc.length > 1 ? " need" : " needs") + " attention." : "", gu.length ? "Not checked yet: " + list(gu.map((g) => g.name)) + "." : ""].filter(Boolean).join(" ")));
     else if (R.gates.every((g) => g.label === "Acceptable")) add("Fundamental checks", "All four are acceptable.");
 
     const base = R.stress.find((r) => r.id === "base");

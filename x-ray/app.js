@@ -328,7 +328,7 @@
         { k: "life.enough_price", t: "money", label: "Price of a home that would be enough" },
         { k: "life.enough_rent", t: "money", label: "…or its monthly rent" },
       ] },
-      { title: "How it compares on what matters to you", intro: "Rate only what you have a view on, and say how much each matters. These are ranked by your importance, never added up into a score, and never allowed to offset a fundamental gate such as title, access, water or financial survivability.", fields: [
+      { title: "How it compares on what matters to you", intro: "Rate only what you have a view on, and say how much each matters. These are ranked by your importance, never added up into a score, and never make up for a problem with title, access, water or your finances.", fields: [
         { t: "custom", render: renderCompare, wide: true },
       ] },
       { title: "What you would do instead", intro: "Compare against what you would actually do, not a theoretically perfect alternative. Equities are never assumed.", fields: [
@@ -768,13 +768,13 @@
         (f.savings !== null ? "Savings left after buying: " + $(f.savings) + (f.months !== null ? ", enough for " + (f.months >= 120 ? "over 10 years" : E.months(f.months)) + " of " + (f.livingKnown ? "your outgoings" : "loan, upkeep and other EMIs") + " if income stopped." : ".") : "");
     }
     const qs = [["What am I buying?", q1, esc(q1s)], ["What does it cost or bring in each month?", q2, q2s], ["What is the return relying on?", q3, esc(q3s)], ["What does owning it do to my finances?", q4, f.livingKnown || m.income === null ? "" : "Add your living costs under " + refineLink("household") + " to include them."]];
-    const gk = (l) => (l === "Potential disqualifier" ? "warn" : l === "Concern" ? "concern" : l === "Not assessed" ? "none" : "");
+    const gk = (l) => (l === "Potential disqualifier" ? "warn" : l === "Concern" ? "concern" : l === "Not assessed" || l === "Not checked yet" ? "none" : "");
     const secLink = (sec, label) => readOnly ? '<button type="button" class="link-btn" data-ro-sec="' + sec + '">' + label + "</button>" : '<a href="#/case/report/' + sec + '">' + label + "</a>";
     return '<div class="pg-head"><h2>2. The answer</h2><p class="o-small">A profile, not a verdict. Every number comes from the full report.</p></div>' +
       '<div class="ans-grid"><ol class="ans-q">' + qs.map((q, i) => '<li><span class="ans-n">' + (i + 1) + '</span><div><h3>' + q[0] + '</h3><p class="ans-line">' + q[1] + "</p>" + (q[2] ? '<p class="ans-sub">' + q[2] + "</p>" : "") + "</div></li>").join("") + "</ol>" +
       '<div class="ans-side">' +
       '<section class="card ans-card"><h3 class="o-h">Fundamental checks</h3><div class="gate-strip">' + a.gates.map((x) => '<span class="gs"><span>' + esc(x.name) + "</span>" + chip(x.label, gk(x.label)) + "</span>").join("") + "</div>" +
-        '<p class="o-small">Nothing in the profile offsets a potential disqualifier. ' + secLink("summary", "Why each check reads this way") + "</p></section>" +
+        '<p class="o-small">A serious problem in any one of these can\'t be made up for by strengths elsewhere. ' + secLink("summary", "Why each check reads this way") + "</p></section>" +
       '<section class="card ans-card"><h3 class="o-h">Top risks for this case: the purchase struggles if</h3>' + (a.risks.length ? '<ul class="ans-list">' + a.risks.map((x) => "<li>" + esc(x.text) + "</li>").join("") + "</ul>" : '<p class="o-small">No tested condition breaks.</p>') + "</section>" +
       '<section class="card ans-card"><h3 class="o-h">Check before signing</h3>' + (a.checks.length ? '<ul class="ans-list">' + a.checks.map((x) => "<li>" + (x.status === "problem" ? "<b>Problem found.</b> " : "") + esc(x.text) + "</li>").join("") + "</ul>" : '<p class="o-small">Everything you track is resolved.</p>') +
         (a.checksMore ? '<p class="o-small">' + a.checksMore + " more under " + secLink("questions", secTitle("questions")) + ".</p>" : "") + "</section>" +
@@ -1030,7 +1030,7 @@
     card("Housing system", cc && cc.fingerprint ? "Context" : "Unavailable", cc && cc.fingerprint ? esc(cc.fingerprint) + ". Describes the machine; it does not grade it." : "No curated fingerprint for this country: shown as unavailable, not inferred.", "x-market");
     card("City context", R.city.insufficient ? "Insufficient data" : R.city.provided + " of " + R.city.total + " signals", R.city.insufficient ? "No local signals entered." : (R.city.tailwind.length ? "Helping demand: " + esc(R.city.tailwind.join(", ").toLowerCase()) + ". " : "") + (R.city.headwind.length ? "Working against demand: " + esc(R.city.headwind.join(", ").toLowerCase()) + ". " : "") + (R.city.unknown.length ? "Unknown: " + R.city.unknown.length + "." : ""), "x-market", R.city.insufficient ? "none" : "");
     card("Price evidence", R.evidence.label, esc(R.evidence.reason) + (R.evidence.indicative && R.evidence.position ? " Your price is <b>" + R.evidence.position + "</b> the range of " + (R.evidence.basisIsTx ? "transactions" : "observations") + "." : ""), "x-price", R.evidence.label === "Insufficient" ? "none" : "");
-    const gk = (l) => (l === "Potential disqualifier" ? "warn" : l === "Concern" ? "concern" : l === "Not assessed" ? "none" : "");
+    const gk = (l) => (l === "Potential disqualifier" ? "warn" : l === "Concern" ? "concern" : l === "Not assessed" || l === "Not checked yet" ? "none" : "");
     const A = R.access;
     card("Access and services", A.gate.label, A.assessed ? "Reached by " + esc(E.ACCESS_TYPES[A.type] || "an unrecorded route") + "; last mile " + esc(A.lastMile || "not recorded") + "; " + ({ yes: "usable year-round", seasonal: "seasonal problems", no: "not usable year-round" }[A.yearRound] || "year-round use unknown") + ". Legal access: " + esc((O.dilStatus.find((o) => o[0] === A.legal) || [, "unknown"])[1].toLowerCase()) + "." : "Not recorded: ownership rights and functional control are not the same thing.", "x-access", gk(A.gate.label));
     card("Water security", R.water.gate.label, R.water.assessed ? esc(R.water.chain.map((x) => x.status).join(" → ")) + "." : "Not recorded: unknown, not assumed.", "x-access", gk(R.water.gate.label));
@@ -1089,12 +1089,12 @@
   const capFirst = (x) => x.charAt(0).toUpperCase() + x.slice(1);
 
   function gatesHTML(R) {
-    const kind = (l) => (l === "Potential disqualifier" ? "warn" : l === "Concern" ? "concern" : l === "Not assessed" ? "none" : "");
-    const empty = { title: "All title and approval checks are resolved.", access: "No access information recorded.", water: "No water information recorded: unknown, not assumed.", finance: "No cash-flow red line set, so survivability can't be tested against your own limits." };
+    const kind = (l) => (l === "Potential disqualifier" ? "warn" : l === "Concern" ? "concern" : l === "Not assessed" || l === "Not checked yet" ? "none" : "");
+    const empty = { title: "All title and approval checks are clear.", access: "No access information recorded.", water: "No water information recorded: unknown, not assumed.", finance: "You haven't set a limit on savings, monthly spending or EMIs yet, so there is nothing to test against." };
     const link = { title: "x-open", access: "x-access", water: "x-access", finance: "x-stress" };
-    return '<section class="block" id="x-gates"><h3 class="block-h">Fundamental checks</h3><p class="block-sub">Layer 1. Some things are not compensatory: no view, finish, community or projected return offsets a serious title problem, insecure access, insecure water or unsafe financing. Each gate is judged on its own visible rule, never averaged.</p><div class="gates">' +
+    return '<section class="block" id="x-gates"><h3 class="block-h">Fundamental checks</h3><p class="block-sub">Some problems can\'t be made up for elsewhere: no view, finish, community or expected profit makes up for a serious problem with the title, access, water or loan. Each check has its own rule, and they are never averaged.</p><div class="gates">' +
       R.gates.map((g) => '<div class="gate gate-' + (kind(g.label) || "ok") + '"><div class="pcard-top"><span class="pcard-t">' + esc(g.name) + "</span>" + chip(g.label, kind(g.label)) + "</div>" +
-        (g.reasons.length ? '<ul class="gate-reasons">' + g.reasons.map((r) => "<li>" + esc(capFirst(r)) + "</li>").join("") + "</ul>" : "<p>" + esc(g.label === "Acceptable" && g.id !== "title" ? "Nothing recorded triggers this gate's rule." : empty[g.id]) + "</p>") +
+        (g.reasons.length ? '<ul class="gate-reasons">' + g.reasons.map((r) => "<li>" + esc(capFirst(r)) + "</li>").join("") + "</ul>" : "<p>" + esc(g.label === "Acceptable" && g.id !== "title" ? "Nothing you entered raises a problem here." : empty[g.id]) + "</p>") +
         (g.notes.length ? '<p class="gate-note">' + esc(capFirst(g.notes.join("; "))) + ".</p>" : "") +
         '<details class="gate-rule"><summary>Rule</summary><p>' + esc(g.rule) + '</p></details><a class="pcard-more" href="#' + link[g.id] + '" data-scroll="' + link[g.id] + '">Go to ' + secTitle(ANCHOR_SECTION[link[g.id]]) + ' →</a></div>').join("") + "</div></section>";
   }
@@ -1102,7 +1102,7 @@
   function compareHTML(R) {
     const C = R.comparative;
     const rl = { strong: "Strong", adequate: "Adequate", weak: "Weak" }, il = { high: "Matters a lot", medium: "Matters", low: "Matters a little" };
-    let s = '<section class="block" id="x-compare"><h3 class="block-h">' + secTitle("compare") + '</h3><p class="block-sub">Layer 2: how this home does on what matters to you, ranked by the importance you gave each. Not added up, and never allowed to offset a fundamental gate.</p>';
+    let s = '<section class="block" id="x-compare"><h3 class="block-h">' + secTitle("compare") + '</h3><p class="block-sub">How this home does on what matters to you, most important first. These are not added up, and they never make up for a problem in the fundamental checks.</p>';
     if (!C.assessed) s += '<p class="muted">Not rated yet: add your view under ' + refineLink("objective") + ".</p>";
     else s += '<div class="cmp-out">' + C.rows.map((r) => '<div class="cmp-out-row"><span class="cmp-imp">' + esc(il[r.importance] || "Importance not set") + "</span><b>" + esc(r.label) + "</b>" + (r.rating ? chip(rl[r.rating], r.rating === "weak" ? "concern" : "") : chip("Not rated", "none")) + (r.evidence ? "<small>" + esc(r.evidence) + "</small>" : "") + "</div>").join("") + "</div>";
     s += '<p class="detail-p"><b>Financial attractiveness</b>: derived from the economics, not rated: ' + esc(C.financial.text) + ".</p>";
@@ -1552,7 +1552,7 @@
       "<p>The discount for buying unfinished compares the two routes to a usable home on the promised date, valued at possession. Each delay scenario reduces it by the delay cost. The report gives the delay at which the discount is gone.</p>" },
     { id: "gates", title: "Fundamental checks and the profile", body: () =>
       "<p>Some things can't be offset: excellent finishes or strong returns do not make up for a title problem, insecure access, unsafe finances or unreliable water. So there are two layers.</p>" +
-      "<ul><li><b>Fundamental checks:</b> title and approvals, legal and physical access, water and basic infrastructure, financial survivability. Each reads Acceptable, Concern, Potential disqualifier or Not assessed, on its own rule. They are never averaged.</li>" +
+      "<ul><li><b>Fundamental checks:</b> title and approvals, legal and physical access, water and basic infrastructure, financial survivability. Each reads Acceptable, Concern, Potential disqualifier or Not checked yet, on its own rule. They are never averaged.</li>" +
       "<li><b>How the home rates for you:</b> home quality, floor and view, mobility, healthcare, daily needs, social access, lifestyle, ranked by the importance you give each and never summed. The money side comes from the numbers, not a rating.</li></ul>" },
     { id: "access", title: "Access, water and getting around", body: () =>
       "<p><b>Access:</b> owning a property and being able to use it are different things. The X-Ray records legal road access, the type of road, last-mile quality, year-round use and any third parties you depend on. It records; it does not give legal advice.</p>" +
