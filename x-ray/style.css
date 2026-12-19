@@ -129,7 +129,7 @@ button { font: inherit; }
 /* ---------- Workspace ---------- */
 .workspace { padding-top: 26px; padding-bottom: 40px; }
 .case-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
-.case-name input { background: transparent; border: 0; border-bottom: 1px dashed var(--line); color: var(--ink); font-family: "Fraunces", serif; font-size: 1.3rem; padding: 4px 0; min-width: 0; width: min(520px, 80vw); }
+.case-name input { background: transparent; border: 0; border-bottom: 1px dashed var(--line); color: var(--ink); font-family: "Fraunces", serif; font-size: 1.3rem; padding: 4px 0; min-width: 0; width: min(820px, 80vw); }
 .case-name input:focus { outline: none; border-bottom-color: var(--gold-soft); }
 .case-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .ws-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: start; }
@@ -708,3 +708,9 @@ td.num-pos { color: var(--good) !important; }
 }
 
 .prov-note { display: block; color: var(--ink-mute); font-size: 0.76rem; line-height: 1.4; margin-top: 2px; }
+
+/* v2.1: one plain line under each legal check; missing inputs named under the report title */
+.dil-label small { display: block; color: var(--ink-mute); font-size: 0.8rem; margin-top: 2px; }
+.dil-row .seg { flex-shrink: 0; }
+.pg-missing { flex-basis: 100%; margin: -6px 0 12px; }
+.gs .lbl { white-space: nowrap; }
