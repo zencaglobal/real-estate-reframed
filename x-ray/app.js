@@ -464,10 +464,17 @@
     return '<div class="field' + (f.wide ? " wide" : "") + '">' + lab + ctl + echo + help(f) + "</div>";
   }
   const help = (f) => (f.help ? '<p class="help">' + esc(f.help) + "</p>" : "");
+  // "40" typed for 40 lakh would be taken as 40 rupees: ask, right under the field.
+  const WHOLE_SUMS = ["property.purchase_price", "financing.loan_amount"];
+  function tooSmall(k, v) {
+    if (WHOLE_SUMS.indexOf(k) < 0 || !(v > 0) || v >= 10000) return "";
+    const inr = ((cur() || {}).meta || {}).currency === "INR" || $m(1).indexOf("₹") >= 0;
+    return inr ? ". Did you mean " + v + "L (lakh) or " + v + "cr (crore)?" : ". Did you mean " + v + "k or " + v + "m?";
+  }
   function echoText(f, c) {
     const t = resolve(f.t, c), v = f.get ? f.get(c) : get(c, f.k);
     if (f.echo) return f.echo(c) || "";
-    if (t === "money" && !isBlank(v)) return "= " + $m(+v);
+    if (t === "money" && !isBlank(v)) return "= " + $m(+v) + tooSmall(f.k, +v);
     return "";
   }
 
@@ -1083,6 +1090,39 @@
   // One worked example, used wherever the two returns appear side by side.
   const RETURN_EXAMPLE = '<p class="chart-hint"><b>Example:</b> you buy a home for 100 with 40 of your own and a loan of 60. In a year it earns 6 after costs, so the property returns 6%. If the loan interest is 5, only 1 is left for you. On your 40, that is 2.5%. If the property had earned 12, you would keep 7, which is 17.5%. A loan makes good years better and bad years worse.</p>';
 
+  // How fast must prices rise? One row per rate of price growth, in words and as a bar.
+  // Reads the same figures as the curve, which stays below as an opt-in.
+  function growthView(R) {
+    const m = R.m, f = R.apprDep.financial;
+    const fin = !!(f && f.metric === "equity"), rvo = !fin && !!R.rentVsOwn;
+    const at = (a) => { if (!rvo) return E.simulate(m, { appr: a }).eqIRR; const x = E.rentVsOwn(m, a); return x.ownerWealth - x.renterWealth; };
+    return { fin, rvo, at, target: fin ? f.target : 0, own: fin && f.hurdleGiven, req: fin ? f.required : rvo ? R.rentVsOwn.breakEven : null };
+  }
+  function growthHTML(R) {
+    const m = R.m, g = growthView(R), $ = (v) => E.money(v, m.ccy), yrs = E.years(m.H), invests = m.altInvests ? " and investing the difference" : "";
+    const goal = g.rvo ? "Buying leaves you better off than renting a similar home" + invests : g.own ? "You earn the " + E.pct(g.target, 0) + " a year you want on your own money" : "You get your money back";
+    const rows = [];
+    const add = (a, name) => { if (a === null || a === undefined) return; const same = rows.find((x) => Math.abs(x.a - a) < 0.0005); if (same) same.names.push(name); else rows.push({ a, names: [name] }); };
+    add(0, "Prices don't rise"); add(m.infl, "Prices rise with inflation"); add(m.base, "What you've assumed"); add(m.upside, "If things go well");
+    const need = g.req && g.req.bound === null ? g.req.value : null;
+    if (need !== null) { const near = rows.find((x) => Math.abs(x.a - need) < 0.0005); if (near) near.need = true; else rows.push({ a: need, names: ["What it takes"], need: true }); }
+    rows.sort((x, y) => x.a - y.a);
+    rows.forEach((x) => { x.v = x.need ? g.target : g.at(x.a); x.d = x.v === null || !isFinite(x.v) ? null : x.v - g.target; });
+    const max = Math.max.apply(null, rows.map((x) => Math.abs(x.d || 0)).concat([1e-9]));
+    const say = (x) => x.d === null ? "Can't be worked out"
+      : g.rvo ? (x.need ? "Buying and renting come out level" : x.d >= 0 ? "Buying is ahead by " + $(x.d) : "Renting is ahead by " + $(-x.d))
+      : x.need ? (g.own ? "You earn your " + E.pct(g.target, 0) : "You get your money back") : x.v >= 0 ? "You earn " + E.pct(x.v) + " a year" : "You lose " + E.pct(-x.v) + " a year";
+    const head = need !== null ? goal + " only if prices rise <b>about " + E.pct(need) + " a year</b> for " + yrs + ". "
+      : g.req && g.req.bound === "below" ? goal + " even if prices fall. " : g.req && g.req.bound === "above" ? goal + " only if prices rise more than 40% a year. " : "";
+    const cmp = need === null ? "" : m.base >= need ? "You've assumed " + E.pct(m.base) + ", which is enough." : "You've assumed " + E.pct(m.base) + ", which is not enough.";
+    return '<div class="chart-card card"><div class="chart-title">How fast must prices rise for this to pay off?</div><p class="gr-lead">' + head + cmp + '</p>' +
+      '<p class="chart-hint">' + (g.rvo ? "Where you would stand after " + yrs + ", buying compared with renting:" : "What your own money would earn over " + yrs + ", after paying the loan:") + '</p><ul class="gr">' +
+      rows.map((x) => { const w = x.d === null ? 0 : Math.abs(x.d) / max * 50, up = x.d >= 0;
+        return '<li class="' + (x.need ? "gr-need" : "") + '"><span class="gr-name"><b>' + E.pct(x.a, x.a === 0 ? 0 : 1) + " a year</b><small>" + esc(x.names.map((n, i) => i ? n.charAt(0).toLowerCase() + n.slice(1) : n).join(", and ")) + '</small></span><span class="gr-bar" aria-hidden="true"><i class="' + (up ? "up" : "down") + '" style="width:' + w.toFixed(1) + "%;" + (up ? "left:50%" : "right:50%") + '"></i></span><span class="gr-say ' + (x.need ? "" : up ? "up" : "down") + '">' + say(x) + "</span></li>"; }).join("") + "</ul>" +
+      '<p class="chart-hint">' + (g.rvo ? "Red: renting leaves you richer. Green: buying does. This counts money only, not the other benefits of owning." : g.own ? "Red: below the " + E.pct(g.target, 0) + " you want. Green: at or above it." : "Red: you get back less than you put in. Green: more.") + "</p>" +
+      '<details class="gate-rule"><summary>See every rate in between, as a curve</summary><div class="chart-wrap"><svg id="dep-chart" viewBox="0 0 720 300" role="img" aria-label="The result at each yearly rate of price growth"></svg></div><p class="chart-hint" id="dep-hint"></p></details></div>';
+  }
+
   function hiddenThesis(R) {
     const m = R.m, $ = (v) => E.money(v, m.ccy);
     const eng = m.engines.filter((e) => e !== "none").map((e) => E.ENGINES[e]);
@@ -1090,7 +1130,7 @@
     s += '<p class="thesis">' + (eng.length ? "You expect the return to come from <b>" + esc(eng.join(", ")) + "</b>. " : m.engines.indexOf("none") >= 0 ? "You said nothing specific will push the price up: <b>that is useful to know</b>. " : "You haven't said what you expect to create the return (add it under " + refineLink("price") + "). ") +
       "If prices rise the " + E.pct(m.base) + " a year you've assumed, the property itself returns <b>" + E.pct(R.ledger.unlevIRR) + "</b>" + (m.selfUse && R.ledger.unlevIRRImp !== null ? " a year before the loan, or " + E.pct(R.ledger.unlevIRRImp) + " counting the rent you no longer pay" : " a year before the loan") +
       "; the return on your own money, after the loan, is <b>" + E.pct(R.ledger.eqIRR) + "</b> a year" + (m.selfUse && R.ledger.eqIRRImp !== null ? " (" + E.pct(R.ledger.eqIRRImp) + " counting rent saved)" : "") + ". The two differ because part of the price is the bank's money, not yours.</p>" + (m.financed ? RETURN_EXAMPLE : "");
-    s += '<div class="chart-card card"><div class="chart-title">How much does this purchase depend on prices rising?</div><div class="chart-wrap"><svg id="dep-chart" viewBox="0 0 720 300" role="img" aria-label="Outcome against yearly price growth, with your scenarios marked"></svg></div><p class="chart-hint" id="dep-hint"></p></div>';
+    s += growthHTML(R);
     s += '<div class="chart-card card"><div class="chart-title">What creates the gain, if prices rise as you\'ve assumed</div><div class="chart-wrap"><svg id="wf-chart" viewBox="0 0 720 300" role="img" aria-label="Bars showing what adds to and takes away from the gain"></svg></div><p class="chart-hint">Totals over ' + E.years(m.H) + ", simply added up. " + (m.selfUse ? "“Rent you save” is the rent you would otherwise pay: a benefit, not cash in hand. " : "") + "Read it left to right: blue bars add to the gain, red bars take away from it. The loan you repay is not shown: that money is still yours, as a bigger share of the home.</p>" + waterfallKey(R) + "</div>";
     s += thesisHTML(R);
     return s + "</section>";
@@ -1440,33 +1480,23 @@
     svg.innerHTML = s;
   }
 
+  // Opt-in curve behind the rows above: only two rates are marked, so nothing overlaps.
   function drawDependency(R) {
     const svg = document.getElementById("dep-chart"); if (!svg) return;
-    const m = R.m, hint = document.getElementById("dep-hint");
-    const fin = R.apprDep.financial && R.apprDep.financial.metric === "equity";
-    const rvo = !fin && R.rentVsOwn;
-    const lo = Math.min(-0.04, m.base - 0.04), hi = Math.max(0.12, m.upside + 0.03);
+    const m = R.m, g = growthView(R), need = g.req && g.req.bound === null ? g.req.value : null;
+    const lo = Math.min(-0.04, m.base - 0.04), hi = Math.max(0.12, m.upside + 0.03, need !== null && need < 0.3 ? need + 0.02 : 0);
     const pts = [];
-    for (let a = lo; a <= hi + 1e-9; a += (hi - lo) / 28) {
-      if (fin || !rvo) { const s = E.simulate(m, { appr: a }); pts.push([a, s.eqIRR]); }
-      else { const x = E.rentVsOwn(m, a); pts.push([a, x.ownerWealth - x.renterWealth]); }
-    }
-    const f = (a) => (fin || !rvo ? E.simulate(m, { appr: a }).eqIRR : (() => { const x = E.rentVsOwn(m, a); return x.ownerWealth - x.renterWealth; })());
-    const target = fin ? R.apprDep.financial.target : 0;
-    const vlines = [{ x: 0, label: "Flat", color: COL.mute }];
-    if (m.infl !== null) vlines.push({ x: m.infl, label: "Inflation", color: COL.soft });
-    vlines.push({ x: m.base, label: "Assumed", color: COL.gold }, { x: m.upside, label: "If it goes well", color: COL.goldSoft });
-    const pointsList = [0, m.infl, m.base, m.upside].filter((x) => x !== null).map((x) => ({ x, y: f(x), color: x === m.base ? COL.gold : COL.soft }));
-    const reqPt = fin ? R.apprDep.financial.required : rvo ? R.rentVsOwn.breakEven : null;
-    if (reqPt && reqPt.bound === null && reqPt.value >= lo && reqPt.value <= hi) { vlines.push({ x: reqPt.value, label: "Needed: " + E.pct(reqPt.value), row: 2, color: COL.bad, dash: true }); pointsList.push({ x: reqPt.value, y: target, color: COL.bad }); }
+    for (let a = lo; a <= hi + 1e-9; a += (hi - lo) / 28) pts.push([a, g.at(a)]);
+    const same = need !== null && Math.abs(need - m.base) < 0.0005;
+    const vlines = [{ x: m.base, label: "You assumed " + E.pct(m.base), color: COL.gold, row: 0 }], points = [{ x: m.base, y: g.at(m.base), color: COL.gold }];
+    if (need !== null && !same && need >= lo && need <= hi) { vlines.push({ x: need, label: "Needed " + E.pct(need), color: COL.bad, dash: true, row: 2 }); points.push({ x: need, y: g.target, color: COL.bad }); }
     lineChart(svg, {
-      xs: [lo, hi], series: [{ pts, color: COL.ink }], vlines, points: pointsList, zero: !fin,
-      hlines: fin || !rvo ? [{ y: target, label: fin && R.apprDep.financial.hurdleGiven ? "Your target " + E.pct(target, 0) : "You get your money back", color: COL.bad }] : [{ y: 0, label: "Owning = renting", color: COL.bad }],
-      fx: (v) => (v * 100).toFixed(0) + "%", fy: fin || !rvo ? (v) => (v * 100).toFixed(0) + "%" : (v) => E.money(v, m.ccy), xLabel: "price growth a year →",
+      xs: [lo, hi], series: [{ pts, color: COL.ink }], vlines, points, zero: !g.fin,
+      hlines: [{ y: g.target, label: g.rvo ? "Buying and renting level" : g.own ? "The " + E.pct(g.target, 0) + " you want" : "You get your money back", color: COL.bad }],
+      fx: (v) => (v * 100).toFixed(0) + "%", fy: g.rvo ? (v) => E.money(v, m.ccy) : (v) => (v * 100).toFixed(0) + "%", xLabel: "how much prices rise a year",
     });
-    const req = fin ? R.apprDep.financial.required : rvo ? R.rentVsOwn.breakEven : null;
-    hint.textContent = (fin || !rvo ? "The return on your own money, after the loan, at each rate of price growth. " : "How much better or worse off owning leaves you than renting a similar home, at each rate of price growth. ") +
-      (req && req.bound === null ? "Prices need to rise about " + E.pct(req.value) + " a year for the white line to reach the red dashed line, where " + (fin && R.apprDep.financial.hurdleGiven ? "you earn your own target of " + E.pct(R.apprDep.financial.target, 0) : fin || !rvo ? "you just get your money back" : "owning and renting leave you equally well off") + "." : "");
+    document.getElementById("dep-hint").textContent = "Pick a rate of price growth along the bottom, go up to the white line, and read the result on the left. " +
+      (g.rvo ? "Above the red dashed line buying leaves you richer; below it, renting does." : g.own ? "Above the red dashed line you earn more than you want; below it, less." : "Above the red dashed line you make money; below it, you lose money.");
   }
 
   // Long bar names go on two lines, so neighbours never overlap.
