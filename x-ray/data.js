@@ -64,7 +64,7 @@
     { n: 16, fam: "D", name: "Developer-financing fragility", left: "Completion-insulated / diversified finance", right: "Presale / debt dependent", pos: { IN: 3, CN: 4, JP: 0, US: 0 }, tags: ["uc"],
       why: "Where buyers' payments fund construction, project viability is not the same as project liquidity." },
     { n: 17, fam: "D", name: "Buyer execution / counterparty risk", left: "Low", right: "High", pos: { IN: 3, CN: 4, JP: 0, US: 0 }, tags: ["uc"],
-      why: "The less finished the asset, the more of the purchase belongs to underwriting rather than inspection.",
+      why: "The less finished the home, the more you are trusting the builder rather than inspecting what you get.",
       note: { IN: "RERA reduces risk. It does not abolish project risk." } },
     { n: 18, fam: "D", name: "Government fiscal dependence on property", left: "Low / indirect", right: "Direct / highly dependent", pos: { IN: 2, CN: 4, JP: 1, US: 2 }, tags: [],
       why: "Where public revenues lean on property, policy and the housing cycle are intertwined." },
@@ -160,7 +160,7 @@
       supply: { status: "headwind", note: "Several new towers launching nearby" },
       infrastructure: { status: "mixed", note: "Metro extension announced; timeline unclear" },
       affordability: { status: "headwind", note: "Prices have outpaced local incomes" },
-      rents: { status: "mixed", note: "Rents rising, yields still low" },
+      rents: { status: "mixed", note: "Rents rising, but still low compared with prices" },
       vacancy: { status: "unknown", note: "" },
     },
   });

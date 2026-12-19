@@ -148,20 +148,20 @@
   /* ---------- Reference content ------------------------------------ */
 
   const DILIGENCE = [
-    { id: "title_chain", label: "Title chain / ownership history verified", when: "all" },
-    { id: "legal_access", label: "Legally documented road / right-of-way access", when: "all" },
-    { id: "encumbrance", label: "Encumbrances, liens and existing loans checked", when: "all" },
-    { id: "approvals", label: "Building approvals / sanctioned plan verified", when: "all" },
-    { id: "registration_docs", label: "Sale will be registered with the full consideration documented", when: "all" },
-    { id: "tax_dues", label: "Property tax, utility and society dues clear", when: "all" },
-    { id: "occupancy_cert", label: "Occupancy / completion certificate available", when: "ready" },
-    { id: "society_noc", label: "Society / association transfer consent (resale)", when: "ready" },
-    { id: "project_registration", label: "Project registered with the regulator (RERA or equivalent)", when: "uc" },
-    { id: "land_title", label: "Project land title and development rights verified", when: "uc" },
-    { id: "developer_record", label: "Developer's delivery record and current project load reviewed", when: "uc" },
-    { id: "construction_stage", label: "Construction stage independently verified (not just brochure)", when: "uc" },
-    { id: "project_funding", label: "Project funding / escrow position understood", when: "uc" },
-    { id: "agreement_terms", label: "Delay-compensation and exit terms in the agreement read", when: "uc" },
+    { id: "title_chain", short: "the title chain", label: "Title chain / ownership history verified", when: "all" },
+    { id: "legal_access", short: "legal road access", label: "Legally documented road / right-of-way access", when: "all" },
+    { id: "encumbrance", short: "loans or claims on the property", label: "Encumbrances, liens and existing loans checked", when: "all" },
+    { id: "approvals", short: "building approvals", label: "Building approvals / sanctioned plan verified", when: "all" },
+    { id: "registration_docs", short: "whether the sale is registered at the full price", label: "Sale will be registered with the full consideration documented", when: "all" },
+    { id: "tax_dues", short: "unpaid taxes and dues", label: "Property tax, electricity and water bills, and society dues all paid up", when: "all" },
+    { id: "occupancy_cert", short: "the occupancy certificate", label: "Occupancy / completion certificate available", when: "ready" },
+    { id: "society_noc", short: "the society's consent", label: "Society / association transfer consent (resale)", when: "ready" },
+    { id: "project_registration", short: "the project's RERA registration", label: "Project registered with the regulator (RERA or equivalent)", when: "uc" },
+    { id: "land_title", short: "the project's land title", label: "Project land title and development rights verified", when: "uc" },
+    { id: "developer_record", short: "the developer's record", label: "Developer's delivery record and current project load reviewed", when: "uc" },
+    { id: "construction_stage", short: "the construction stage", label: "Construction stage independently verified (not just brochure)", when: "uc" },
+    { id: "project_funding", short: "the project's funding", label: "Project funding / escrow position understood", when: "uc" },
+    { id: "agreement_terms", short: "the delay and exit terms", label: "Delay-compensation and exit terms in the agreement read", when: "uc" },
   ];
 
   const UTILITY = {
@@ -178,29 +178,29 @@
   };
 
   const CITY_SIGNALS = [
-    { id: "jobs", label: "Jobs / employment" }, { id: "migration", label: "Migration & household formation" },
-    { id: "incomes", label: "Local incomes" }, { id: "supply", label: "Supply pipeline" },
-    { id: "infrastructure", label: "Infrastructure" }, { id: "affordability", label: "Affordability for the next buyer" },
-    { id: "rents", label: "Rents" }, { id: "vacancy", label: "Vacancy" },
+    { id: "jobs", label: "Jobs nearby" }, { id: "migration", label: "People moving into the area" },
+    { id: "incomes", label: "Local incomes" }, { id: "supply", label: "New homes being built nearby (competing with this one)" },
+    { id: "infrastructure", label: "Roads, metro and other infrastructure" }, { id: "affordability", label: "Whether the next buyer can afford these prices" },
+    { id: "rents", label: "Rent levels" }, { id: "vacancy", label: "Empty homes nearby" },
   ];
 
   // Access, water and effective-access vocabularies (v1.1 additions).
   const WATER_SOURCES = { municipal: "Municipal / piped supply", borewell: "Borewell", tanker: "Tanker", rainwater: "Rainwater harvesting", recycled: "Recycled (non-potable)", other: "Other" };
-  const WATER_CONTROL = { utility: "the municipal utility", association: "the owners' association", developer: "the developer", tanker_vendors: "private tanker vendors", neighbour: "a neighbour / shared borewell", self: "you (self-owned)" };
+  const WATER_CONTROL = { utility: "the city water supplier", association: "the owners' association", developer: "the developer", tanker_vendors: "private tanker vendors", neighbour: "a neighbour / shared borewell", self: "you (self-owned)" };
   const ACCESS_TYPES = { public: "a public road", private_own: "your own private road", shared: "a shared / association road", via_other_land: "a route through another landowner's property", unknown: "an unrecorded route" };
-  const ACCESS_DEPS = { neighbour_land: "a neighbouring landowner", private_road: "a private road owner", shared_infra: "shared infrastructure", association: "association-run services", developer: "the developer (before handover)", pending_connection: "a utility connection still pending", other: "another third party" };
+  const ACCESS_DEPS = { neighbour_land: "a neighbouring landowner", private_road: "a private road owner", shared_infra: "shared infrastructure", association: "association-run services", developer: "the developer (before handover)", pending_connection: "an electricity or water connection still pending", other: "another third party" };
   // Dependencies the owner does not collectively control (association/shared infra is noted, not flagged).
   const ACCESS_DEPS_FLAGGED = ["neighbour_land", "private_road", "developer", "pending_connection", "other"];
   const SERVICES = [{ id: "power", label: "Electricity" }, { id: "sewage", label: "Sewage / STP" }, { id: "waste", label: "Waste collection" }, { id: "road", label: "Road maintenance" }];
-  const PROVIDERS = { public: "Public utility", association: "Owners' association", developer: "Developer", private: "Private vendor", neighbour: "Neighbour / shared", self: "Self", unknown: "Unknown" };
+  const PROVIDERS = { public: "Government or city body", association: "Owners' association", developer: "Developer", private: "Private vendor", neighbour: "Neighbour / shared", self: "Self", unknown: "Unknown" };
   const PROVIDERS_FLAGGED = ["developer", "private", "neighbour", "unknown"];
   const DEST_KINDS = { work: "Work / employment hub", school: "School", hospital: "Hospital", daily: "Groceries / daily needs", transport: "Airport / railway / major transport", family: "Family / social network", other: "Other" };
-  const ACCESS_RULES = { peakRatio: 1.5, peakExtraMin: 20, note: "Peak-sensitive = peak travel time at least 1.5× normal and at least 20 minutes longer. A product heuristic, not a standard." };
+  const ACCESS_RULES = { peakRatio: 1.5, peakExtraMin: 20, note: "Slow at rush hour = rush-hour travel time at least 1.5× normal and at least 20 minutes longer. A rule of thumb, not a standard." };
   const COMPARE_DIMS = [
     { id: "home_quality", label: "Home quality" }, { id: "floor_view", label: "Floor / view" },
     { id: "mobility", label: "Mobility", dest: ["work", "transport"] }, { id: "healthcare", label: "Healthcare", dest: ["hospital"] },
     { id: "daily", label: "Daily conveniences", dest: ["daily", "school"] }, { id: "social", label: "Social / community access", dest: ["family"] },
-    { id: "lifestyle", label: "Lifestyle utility" },
+    { id: "lifestyle", label: "Lifestyle and comfort" },
   ];
   const GATE_LABELS = ["Acceptable", "Concern", "Potential disqualifier", "Not assessed"];
 
@@ -209,8 +209,11 @@
     recentMonths: 12,
     strong: { minRecentTransactions: 3, minHighSimilarity: 2, maxDispersion: 0.2 },
     mixed: { minTransactions: 1, minTotal: 2 },
-    note: "A product heuristic, not an economic truth: count, recency, similarity and spread of the evidence you entered.",
+    note: "A rule of thumb, not a fact: it looks at how many sales you entered, how recent and how similar they are, and how far apart their prices are.",
   };
+
+  // Default costs used when the reader leaves them blank. Rough, stated, editable.
+  const DEFAULT_COSTS = { acqPct: 7, ownerPct: 0.5, exitPct: 2 };
 
   // FIRE impact band: change in years-to-target smaller than this is "neutral".
   const FI_NEUTRAL_YEARS = 0.5;
@@ -253,11 +256,17 @@
     m.acq = acq.sum; m.acqKnown = acq.known;
     const own = sumKnown(p.owner, ["maintenance", "property_tax", "insurance", "repairs"]);
     m.ownerAnnual = own.sum; m.ownerKnown = own.known;
+    // Blank costs take a stated, editable default (shown on the answer and in
+    // Assumptions and sources). An explicit 0 counts as entered.
+    m.defaulted = [];
+    if (!m.acqKnown && m.P) { m.acq = (m.P * DEFAULT_COSTS.acqPct) / 100; m.acqKnown = true; m.defaulted.push("acq"); }
+    if (!m.ownerKnown && m.P) { m.ownerAnnual = (m.P * DEFAULT_COSTS.ownerPct) / 100; m.ownerKnown = true; m.defaulted.push("owner"); }
     m.mgmtPct = (num(p.mgmt_pct) || 0) / 100;
     m.letCost = pos(p.letting_costs_annual) || 0;
     m.work = pos(p.initial_work) || 0;
     m.exitKnown = num(p.exit_cost_pct) !== null;
     m.exitPct = (pos(p.exit_cost_pct) || 0) / 100;
+    if (!m.exitKnown) { m.exitPct = DEFAULT_COSTS.exitPct / 100; m.exitKnown = true; m.defaulted.push("exit"); }
     m.exitTax = pos(p.exit_tax) || 0;
     m.area = pos(p.area);
     m.age = pos(p.age_years);
@@ -311,6 +320,7 @@
     m.living = pos(h.living_expenses);
     m.curRent = pos(h.current_housing_cost) || 0;
     m.liquid0 = pos(h.liquid);
+    m.liquidAfter = pos(h.liquid_after);
     m.fin0 = pos(h.financial);
     m.re0 = pos(h.existing_re_value) || 0;
     m.rePrimary0 = Math.min(m.re0, pos(h.existing_primary_value) || 0);
@@ -362,7 +372,7 @@
 
     // Diligence
     m.diligenceItems = DILIGENCE.filter((x) => x.when === "all" || x.when === m.status).map((x) => ({
-      id: x.id, label: x.label, status: (g.items && g.items[x.id]) || "unknown",
+      id: x.id, label: x.label, short: x.short, status: (g.items && g.items[x.id]) || "unknown",
     }));
     m.developer = g.developer || "";
     m.registrationStatus = g.registration_status || "";
@@ -382,6 +392,14 @@
     m.thesisCExit = clamp(num(s.thesis_c_exit_extra) !== null ? num(s.thesis_c_exit_extra) : 3, 0, 50) / 100;
     m.thesisBHappy = l.thesis_b_happy || "";
     m.thesisCSurvive = l.thesis_c_survive || "";
+
+    // Savings left after buying (default path) implies savings before buying.
+    m.liquidFromAfter = false;
+    if (m.liquid0 === null && m.liquidAfter !== null && m.P) {
+      const fromFin = Math.min(m.fromFinancial || 0, m.fin0 || 0);
+      m.liquid0 = m.liquidAfter + Math.max(0, m.P - m.L + m.acq + m.fees + m.work - fromFin);
+      m.liquidFromAfter = true;
+    }
     m.comps = (Array.isArray(p.comps) ? p.comps : []).filter((x) => pos(x.price) > 0);
     m.cityStage = mk.city_stage || "";
     m.signals = mk.signals || {};
@@ -392,11 +410,11 @@
   function coreMissing(c) {
     const m = model(c);
     const miss = [];
-    if (!m.P) miss.push({ step: "property", field: "purchase_price", label: "Purchase price" });
-    if (!m.H) miss.push({ step: "frame", field: "holding_years", label: "Expected holding period" });
+    if (!m.P) miss.push({ step: "property", field: "purchase_price", label: "Property price" });
+    if (!m.H) miss.push({ step: "frame", field: "holding_years", label: "Years you expect to hold it" });
     if (m.financed && m.rate === null) miss.push({ step: "financing", field: "rate", label: "Loan interest rate" });
-    if (m.financed && !m.n) miss.push({ step: "financing", field: "tenure_years", label: "Loan tenure" });
-    if (m.uc && !(num((c.diligence || {}).months_to_possession) > 0)) miss.push({ step: "property", field: "months_to_possession", label: "Months to promised possession" });
+    if (m.financed && !m.n) miss.push({ step: "financing", field: "tenure_years", label: "Loan length" });
+    if (m.uc && !(num((c.diligence || {}).months_to_possession) > 0)) miss.push({ step: "property", field: "months_to_possession", label: "Months until you get possession" });
     return miss;
   }
 
@@ -744,7 +762,7 @@
   function fire(m, hh) {
     if (!m.fi) return { status: "Not assessed", reason: "You have not asked for the purchase to be tested against a financial-independence plan." };
     if (!m.fiTarget || m.fiReturn === null || m.fiInvest === null || hh.before === null)
-      return { status: "Not assessed", reason: "FI plan incomplete: needs a target, an expected return on usable assets and today's monthly investing." };
+      return { status: "Not assessed", reason: "Financial independence plan incomplete: it needs your target amount, the return you expect on your investments, and how much you invest each month today." };
     const usable0 = hh.before.liquid + hh.before.financial + hh.before.retirement;
     const usable1 = hh.after.liquid + hh.after.financial + hh.after.retirement;
     // Housing cash change shifts what can be invested each month.
@@ -774,17 +792,17 @@
     else if (!isFinite(y0)) status = "Positive";
     else status = diff <= -FI_NEUTRAL_YEARS ? "Positive" : diff >= FI_NEUTRAL_YEARS ? "Negative" : "Neutral";
     return { status, usable0, usable1, invest0: m.fiInvest, invest1, target0: m.fiTarget, target1, y0, y1, diff,
-      reason: "Years to your FI target move from " + years(y0) + " to " + years(y1) + " under your plan" +
-        (m.fiMonetise ? " (this property's equity counted, because your plan monetises it)" : " (this property's equity not counted as withdrawal capital)") + "." };
+      reason: "Years until you reach financial independence move from " + years(y0) + " to " + years(y1) + " under your plan" +
+        (m.fiMonetise ? " (your share of this home is counted, because your plan sells it or lives off it)" : " (your share of this home is not counted as money you can live off)") + "." };
   }
 
   /* ---------- Constraint testing ----------------------------------- */
 
   const RL = {
-    min_liquid: "minimum liquidity", max_outflow: "maximum monthly property outflow", max_ds: "maximum total debt service",
-    min_return: "minimum return", min_yield: "minimum net yield", max_appr: "maximum appreciation dependency",
-    legal: "required legal/project items", max_delay: "delay tolerance", min_uc_gap: "minimum ready-v-under-construction gap",
-    fi: "financial-independence limit",
+    min_liquid: "minimum savings", max_outflow: "monthly spend on the property", max_ds: "share of income for EMIs",
+    min_return: "minimum return", min_yield: "minimum rent as a share of the price", max_appr: "how much it may rely on prices rising",
+    legal: "legal items that must be cleared first", max_delay: "construction delay", min_uc_gap: "saving versus a ready home",
+    fi: "financial-independence date",
   };
 
   function anyRedLine(m) {
@@ -798,7 +816,7 @@
   function testCash(m, snap) {
     const out = [];
     if (m.reserve !== null && snap.liquid !== undefined && snap.liquid !== null)
-      out.push({ id: "min_liquid", breach: snap.liquid < m.reserve, detail: money(snap.liquid, m.ccy) + " vs floor " + money(m.reserve, m.ccy) });
+      out.push({ id: "min_liquid", breach: snap.liquid < m.reserve, detail: money(snap.liquid, m.ccy) + " vs your minimum of " + money(m.reserve, m.ccy) });
     if (m.outLimit !== null && snap.outflow !== undefined && snap.outflow !== null)
       out.push({ id: "max_outflow", breach: snap.outflow > m.outLimit + 0.5, detail: money(snap.outflow, m.ccy) + "/mo vs limit " + money(m.outLimit, m.ccy) });
     if (m.k.maxDS !== null && snap.dsPct !== undefined && snap.dsPct !== null)
@@ -839,7 +857,7 @@
     const posIncome = Math.max(0, T.rentNet + (m.letting ? 0 : T.imputed) - T.owner);
     const posCap = Math.max(0, base.V - m.P);
     R.apprShare = posIncome + posCap > 0 ? posCap / (posIncome + posCap) : null;
-    R.assetCharacter = R.apprShare === null ? "Undetermined" : R.apprShare > 0.7 ? "Appreciation-led" : R.apprShare < 0.4 ? "Income-led" : "Relies on both";
+    R.assetCharacter = R.apprShare === null ? "Not enough to tell" : R.apprShare > 0.7 ? "Mostly from price growth" : R.apprShare < 0.4 ? "Mostly from rent" : "From both rent and price growth";
     R.rental = rentalPL(m, base);
     R.frictionYears = frictionYears(m, m.base);
     R.roundTripFriction = (m.acq + m.work + m.P * m.exitPct + m.exitTax) / m.P;
@@ -915,6 +933,7 @@
     R.openQuestions = openQuestions(m, R);
     R.statement = statement(m, R);
     R.completeness = completeness(m, R);
+    R.answer = answer(m, R);
     return R;
   }
 
@@ -934,9 +953,9 @@
         const label = atZero ? "Low" : atBase ? "Moderate" : "High";
         out.financial = {
           metric: "equity", target, hurdleGiven: m.k.minReturn !== null, required: req, label, atZero, atBase, atUp,
-          objective: m.k.minReturn !== null ? "your " + m.k.minReturn + "% minimum return on your equity" : "nominal break-even on your equity (no hurdle supplied, so adequacy is not judged)",
-          reason: (atZero ? "The objective is met even with zero appreciation." : atBase ? "Some appreciation is needed: your base case (" + pct(m.base) + ") is enough." : atUp ? "Only your upside case (" + pct(m.upside) + ") meets the objective." : "Not met in any tested appreciation path, up to " + pct(m.upside) + ".") +
-            (req && req.bound === null ? " Required: about " + pct(req.value) + " a year." : ""),
+          objective: m.k.minReturn !== null ? "your " + m.k.minReturn + "% minimum return on your own money" : "getting your own money back (you set no minimum return, so the tool doesn't judge whether the return is enough)",
+          reason: (req && req.bound === null ? "It needs prices to rise about " + pct(req.value) + " a year. " : "") +
+            (atZero ? "It meets the target even if prices don't rise." : atBase ? "Your base case of " + pct(m.base) + " a year is enough." : atUp ? "Only your upside case of " + pct(m.upside) + " a year is enough." : "Even your upside case of " + pct(m.upside) + " a year is not enough."),
         };
       } else if (R.rentVsOwn) {
         const be = R.rentVsOwn.breakEven;
@@ -944,7 +963,7 @@
         out.financial = {
           metric: "rentVsOwn", required: be, label: atZero ? "Low" : atBase ? "Moderate" : "High", atZero, atBase, atUp,
           objective: "ending at least as wealthy as renting the equivalent home (your stated alternative)",
-          reason: be && be.bound === null ? "Owning matches renting at about " + pct(be.value) + " a year of appreciation." : be && be.bound === "below" ? "Owning beats renting even with falling prices." : "Owning does not catch up with renting within the tested range.",
+          reason: be && be.bound === null ? "Owning matches renting at about " + pct(be.value) + " a year of price growth." : be && be.bound === "below" ? "Owning beats renting even with falling prices." : "Owning does not catch up with renting within the tested range.",
         };
       }
     }
@@ -952,11 +971,11 @@
     if (m.purpose === "home" || m.purpose === "mixed") {
       const flatBreach = R && R._flatBreach;
       let label, reason;
-      if (m.zat === "no") { label = "High"; reason = "You said you would not want this home without appreciation; the case rests on it."; }
-      else if (m.zat === "yes" && !flatBreach && m.thesisBHappy === "no") { label = "Moderate"; reason = "You'd want the home without real appreciation, yet said you wouldn't be happy if new supply caps the upside (Scenario B): the case leans on appreciation more than the Zero-Appreciation answer suggests."; }
-      else if (m.zat === "yes" && !flatBreach) { label = "Low"; reason = "You would still want the home with zero real appreciation, and a flat market breaches none of your red lines."; }
-      else if (!m.zat) { label = null; reason = "Zero-Appreciation Test not answered: dependency cannot be judged against your own objective."; }
-      else { label = "Moderate"; reason = m.zat === "unsure" ? "You are unsure whether you would want the home without appreciation." : "You would want the home anyway, but a flat market breaches one of your red lines."; }
+      if (m.zat === "no") { label = "High"; reason = "You said you would not want this home if prices never rose; the case rests on prices rising."; }
+      else if (m.zat === "yes" && !flatBreach && m.thesisBHappy === "no") { label = "Moderate"; reason = "You'd want the home even if prices only kept up with inflation, yet said you wouldn't be happy if new building nearby holds prices back (Scenario B). So the case leans on prices rising more than your first answer suggests."; }
+      else if (m.zat === "yes" && !flatBreach) { label = "Low"; reason = "You would still want the home if its value only kept up with inflation, and flat prices break none of your red lines."; }
+      else if (!m.zat) { label = null; reason = "You haven't said whether you'd want it if prices never rose, so how much it relies on price growth can't be judged against what you want."; }
+      else { label = "Moderate"; reason = m.zat === "unsure" ? "You are unsure whether you would want the home if prices didn't rise." : "You would want the home anyway, but flat prices break one of your red lines."; }
       out.home = { label, reason, rentBreakEven: R.rentVsOwn ? R.rentVsOwn.breakEven : null };
     }
     out.primary = m.purpose === "home" ? out.home : out.financial || out.home;
@@ -977,20 +996,20 @@
     const baseTests = testCash(m, { liquid: pathMin, outflow: peakOut, dsPct: hh.dsPct });
     if (m.k.minReturn !== null && (m.purpose !== "home")) {
       const r = R.sims.base.eqIRR;
-      baseTests.push({ id: "min_return", breach: r === null || r * 100 < m.k.minReturn, detail: "equity return " + pct(r) + " vs " + m.k.minReturn + "%" });
+      baseTests.push({ id: "min_return", breach: r === null || r * 100 < m.k.minReturn, detail: "return on your own money " + pct(r) + " a year vs " + m.k.minReturn + "%" });
     }
-    if (m.k.minYield !== null && R.rental) baseTests.push({ id: "min_yield", breach: R.rental.netYield * 100 < m.k.minYield, detail: "net yield " + pct(R.rental.netYield, 2) + " vs " + m.k.minYield + "%" });
+    if (m.k.minYield !== null && R.rental) baseTests.push({ id: "min_yield", breach: R.rental.netYield * 100 < m.k.minYield, detail: "rent after costs " + pct(R.rental.netYield, 2) + " of the price vs " + m.k.minYield + "%" });
     if (m.k.legal.length) {
       const open = m.diligenceItems.filter((x) => m.k.legal.indexOf(x.id) >= 0 && x.status !== "resolved");
       baseTests.push({ id: "legal", breach: open.length > 0, detail: open.length ? open.length + " required item" + (open.length > 1 ? "s" : "") + " not resolved" : "all required items resolved" });
     }
     if (m.k.minUcGap !== null && R.uc && R.uc.delays[0].cmp) baseTests.push({ id: "min_uc_gap", breach: R.uc.delays[0].cmp.advantage < m.k.minUcGap, detail: "on-time advantage " + $(R.uc.delays[0].cmp.advantage) + " vs " + $(m.k.minUcGap) });
-    if (m.k.maxFiDelay !== null && R.fire && R.fire.diff !== undefined) baseTests.push({ id: "fi", breach: R.fire.diff > m.k.maxFiDelay, detail: "FI date moves " + years(R.fire.diff) + " vs limit " + years(m.k.maxFiDelay) });
+    if (m.k.maxFiDelay !== null && R.fire && R.fire.diff !== undefined) baseTests.push({ id: "fi", breach: R.fire.diff > m.k.maxFiDelay, detail: "financial independence date moves " + years(R.fire.diff) + " vs limit " + years(m.k.maxFiDelay) });
     rows.push({
-      id: "base", name: "Base case", desc: "Your inputs, " + pct(m.base) + " a year appreciation",
-      cash: (m.uc ? "During construction " + $(hh.outflowConstruction) + "/mo; after possession " : "") + $(hh.outflow) + "/mo net property outflow" + (hh.surplus !== null ? "; household surplus " + $(hh.surplus) + "/mo" : ""),
-      liquidity: L1 !== null ? "Liquid after purchase " + $(L1) + (R.liqPath && R.liqPath.min.L < L1 - 1 ? "; lowest " + $(R.liqPath.min.L) + " in year " + R.liqPath.min.y : "") : "Liquid assets not entered",
-      equity: "Equity at purchase " + $(m.P - m.L) + " (" + pct(1 - m.LTV, 0) + " of price)",
+      id: "base", name: "Base case", desc: "Your numbers, with prices rising " + pct(m.base) + " a year",
+      cash: (m.uc ? "During construction " + $(hh.outflowConstruction) + "/mo; after possession " : "") + $(hh.outflow) + "/mo spent on the property" + (m.letting ? " after rent" : "") + (hh.surplus !== null ? "; your household has " + $(hh.surplus) + "/mo left over after all spending" : ""),
+      liquidity: L1 !== null ? "Savings after buying " + $(L1) + (R.liqPath && R.liqPath.min.L < L1 - 1 ? "; lowest " + $(R.liqPath.min.L) + " in year " + R.liqPath.min.y : "") : "Savings not entered",
+      equity: "Your share of the home at purchase " + $(m.P - m.L) + " (" + pct(1 - m.LTV, 0) + " of the price)",
       tests: baseTests,
     });
 
@@ -999,13 +1018,13 @@
     const fs = simulate(m, { appr: 0, months: fm });
     const contributed = fs.totals.equityIn;
     const flatTests = [];
-    if (m.k.minReturn !== null && m.purpose !== "home") flatTests.push({ id: "min_return", breach: R.sims.flat.eqIRR === null || R.sims.flat.eqIRR * 100 < m.k.minReturn, detail: "equity return over the full hold at 0%: " + pct(R.sims.flat.eqIRR) });
+    if (m.k.minReturn !== null && m.purpose !== "home") flatTests.push({ id: "min_return", breach: R.sims.flat.eqIRR === null || R.sims.flat.eqIRR * 100 < m.k.minReturn, detail: "return on your own money if prices stay flat: " + pct(R.sims.flat.eqIRR) + " a year" });
     if (m.k.maxAppr === "zero") {
       const dep = R.apprDep.primary;
-      flatTests.push({ id: "max_appr", breach: !!(dep && dep.label && dep.label !== "Low"), detail: "you require the case to work at zero appreciation" });
+      flatTests.push({ id: "max_appr", breach: !!(dep && dep.label && dep.label !== "Low"), detail: "you said it must work even if prices don't rise" });
     }
     rows.push({
-      id: "flat", name: "Flat market", desc: "0% nominal for " + years(fm / 12) + (fm < Math.round(m.flatYears * 12) ? " (your whole hold)" : ""), illustrative: true,
+      id: "flat", name: "Flat market", desc: "Prices don't move at all for " + years(fm / 12) + (fm < Math.round(m.flatYears * 12) ? " (your whole hold)" : ""), illustrative: true,
       cash: "No change to monthly cash flow",
       liquidity: "No change unless you need to sell",
       equity: "If sold after " + years(fm / 12) + ": you get back " + $(fs.eqSale + sumPositive(fs.eq, fs.months)) + " of " + $(contributed) + " paid in (" + $(fs.eqSale + sumPositive(fs.eq, fs.months) - contributed) + ")",
@@ -1027,12 +1046,12 @@
     if (R.sims.zeroReal) {
       const z = R.sims.zeroReal;
       const zt = [];
-      if (m.k.minReturn !== null && m.purpose !== "home") zt.push({ id: "min_return", breach: z.eqIRR === null || z.eqIRR * 100 < m.k.minReturn, detail: "equity return " + pct(z.eqIRR) });
+      if (m.k.minReturn !== null && m.purpose !== "home") zt.push({ id: "min_return", breach: z.eqIRR === null || z.eqIRR * 100 < m.k.minReturn, detail: "return on your own money " + pct(z.eqIRR) + " a year" });
       rows.push({
-        id: "zeroReal", name: "Zero real appreciation", desc: "Prices track inflation (" + pct(m.infl) + ")", illustrative: true,
+        id: "zeroReal", name: "Prices only keep up with inflation", desc: "Prices rise " + pct(m.infl) + " a year, the same as inflation", illustrative: true,
         cash: "No change to monthly cash flow",
         liquidity: "No change",
-        equity: "Equity return " + pct(z.eqIRR) + " nominal, " + pct(realOf(z.eqIRR, m.infl)) + " real" + (m.selfUse ? (m.zat ? " · Zero-Appreciation Test: " + (m.zat === "yes" ? "you'd still want it" : m.zat === "no" ? "you would not" : "unsure") : "") : ""),
+        equity: "Return on your own money " + pct(z.eqIRR) + " a year (" + pct(realOf(z.eqIRR, m.infl)) + " after inflation)" + (m.selfUse ? (m.zat ? " · would you want it if prices never rose? " + (m.zat === "yes" ? "you'd still want it" : m.zat === "no" ? "you would not" : "unsure") : "") : ""),
         tests: zt,
       });
     }
@@ -1043,10 +1062,10 @@
     const saleShock = shockedV * (1 - m.exitPct) - m.exitTax - m.L;
     const shockSheet = hh.after ? { ...hh.after, re: hh.after.re - m.P * m.fall, nw: hh.after.nw - m.P * m.fall } : null;
     rows.push({
-      id: "fall", name: "Price fall", desc: "−" + Math.round(m.fall * 100) + "% marked value", illustrative: true,
-      cash: "No change (no margin-call assumption)",
-      liquidity: saleShock < 0 ? "A forced sale would need " + $(-saleShock) + " of other cash to clear the loan" : "No change unless you must sell",
-      equity: "Equity " + $(eqShock) + (eqShock < 0 ? " (negative)" : "") + (shockSheet && shockSheet.nw > 0 ? "; property equity " + pct((shockSheet.re - shockSheet.reDebt) / shockSheet.nw, 0) + " of net worth" : ""),
+      id: "fall", name: "Price fall", desc: "The home is worth " + Math.round(m.fall * 100) + "% less", illustrative: true,
+      cash: "No change to monthly payments",
+      liquidity: saleShock < 0 ? "If you had to sell, you would need " + $(-saleShock) + " of your own money on top to repay the loan" : "No change unless you must sell",
+      equity: "Your share of the home " + $(eqShock) + (eqShock < 0 ? " (you would owe more than it is worth)" : "") + (shockSheet && shockSheet.nw > 0 ? "; property is " + pct((shockSheet.re - shockSheet.reDebt) / shockSheet.nw, 0) + " of your net worth" : ""),
       tests: [], saleShock,
     });
 
@@ -1062,9 +1081,9 @@
         const sur2 = hh.surplus !== null ? hh.surplus - (E2 - m.E) : null;
         const liq12 = L1 !== null ? L1 - (sur2 !== null && sur2 < 0 ? -sur2 * 12 : 0) : null;
         rows.push({
-          id: "rate", name: "Rate rise", desc: "+" + m.bump + " bps from year 2" + (m.rateType === "hybrid" ? " (hybrid treated as resetting)" : ""), illustrative: true,
-          cash: "EMI " + $(m.E) + " → " + $(E2) + " (+" + $(E2 - m.E) + "/mo)" + (isFinite(ext) ? ", or tenure +" + (ext > 24 ? years(ext / 12) : months(Math.max(0, ext))) + " if EMI held" : ", EMI held would not cover interest"),
-          liquidity: sur2 !== null ? (sur2 < 0 ? "Deficit " + $(-sur2) + "/mo; runway " + months(L1 / -sur2) : "Surplus stays positive (" + $(sur2) + "/mo)") : "Household surplus unknown (living expenses not entered)",
+          id: "rate", name: "Rate rise", desc: "Interest rate up " + (m.bump / 100) + " percentage points from year 2" + (m.rateType === "hybrid" ? " (part-fixed loan treated as floating)" : ""), illustrative: true,
+          cash: "EMI " + $(m.E) + " → " + $(E2) + " (+" + $(E2 - m.E) + "/mo)" + (isFinite(ext) ? ", or the loan runs " + (ext > 24 ? years(ext / 12) : months(Math.max(0, ext))) + " longer if the EMI stays the same" : ", EMI held would not cover interest"),
+          liquidity: sur2 !== null ? (sur2 < 0 ? "You fall short by " + $(-sur2) + "/mo; savings last " + months(L1 / -sur2) : "You still have " + $(sur2) + "/mo left over") : "Can't tell what is left over each month (living costs not entered)",
           equity: "No direct change",
           tests: testCash(m, { liquid: liq12, outflow: out2, dsPct: ds2 }), E2, out2,
         });
@@ -1080,8 +1099,8 @@
       const liqAfter = L1 !== null ? L1 - draw : null;
       rows.push({
         id: "income", name: "Income interruption", desc: m.incomeMonths + " months without household income", illustrative: true,
-        cash: "Monthly burn " + $(burn) + (m.living === null ? " (property + debts only: living expenses not entered)" : ""),
-        liquidity: L1 !== null ? "Draw " + $(draw) + "; liquid falls to " + $(liqAfter) + "; runway " + months(burn > 0 ? L1 / burn : Infinity) : "—",
+        cash: "You spend " + $(burn) + " a month from savings" + (m.living === null ? " (property and loans only: living costs not entered)" : ""),
+        liquidity: L1 !== null ? "Uses " + $(draw) + " of savings, leaving " + $(liqAfter) + "; savings would last " + months(burn > 0 ? L1 / burn : Infinity) : "—",
         equity: "No direct change",
         tests: testCash(m, { liquid: liqAfter }), external: liqAfter !== null && liqAfter < 0 ? -liqAfter : 0, burn,
       });
@@ -1095,9 +1114,9 @@
       const noiV = R.rental ? R.rental.noi - (V - m.vacBase) * m.R : null;
       const outV = hh.outflowGross;
       rows.push({
-        id: "vacancy", name: "Rental vacancy", desc: V + " months empty", illustrative: true,
-        cash: "Rent lost " + $(lost) + "; outflow while empty " + $(outV) + "/mo" + (noiV !== null ? "; year NOI " + $(noiV) + ", after debt " + $(noiV - m.E * 12) : ""),
-        liquidity: L1 !== null ? "Reserve draw " + $(draw) + (hh.surplus === null ? " (assumes no spare income)" : "") + "; liquid " + $(L1 - draw) : "—",
+        id: "vacancy", name: "No tenant for a while", desc: "Empty for " + V + " months", illustrative: true,
+        cash: "Rent lost " + $(lost) + "; you pay " + $(outV) + "/mo while it is empty" + (noiV !== null ? "; that year, rent after running costs is " + $(noiV) + ", or " + $(noiV - m.E * 12) + " after loan payments" : ""),
+        liquidity: L1 !== null ? "Uses " + $(draw) + " of savings" + (hh.surplus === null ? " (assuming no spare income)" : "") + ", leaving " + $(L1 - draw) : "—",
         equity: "No direct change",
         tests: testCash(m, { liquid: L1 !== null ? L1 - draw : null, outflow: outV }),
       });
@@ -1112,13 +1131,13 @@
         const liq = L1 !== null ? L1 - draw : null;
         const tests = testCash(m, { liquid: liq });
         // Within your stated tolerance, does the under-construction route still beat ready?
-        if (m.k.maxDelay !== null && D <= m.k.maxDelay && cmp) tests.push({ id: "max_delay", breach: cmp.advantage < 0, detail: "inside your " + m.k.maxDelay + "-month tolerance, the advantage left is " + $(cmp.advantage) });
-        if (m.k.minUcGap !== null && cmp) tests.push({ id: "min_uc_gap", breach: cmp.advantage < m.k.minUcGap, detail: "advantage " + $(cmp.advantage) });
+        if (m.k.maxDelay !== null && D <= m.k.maxDelay && cmp) tests.push({ id: "max_delay", breach: cmp.advantage < 0, detail: "within the " + m.k.maxDelay + " months of delay you'd accept, the saving left is " + $(cmp.advantage) });
+        if (m.k.minUcGap !== null && cmp) tests.push({ id: "min_uc_gap", breach: cmp.advantage < m.k.minUcGap, detail: "saving left " + $(cmp.advantage) });
         rows.push({
-          id: "delay" + i, name: "Construction delay", desc: "+" + D + " months to possession" + (m.k.maxDelay !== null && D > m.k.maxDelay ? ": beyond the " + m.k.maxDelay + " months you'd tolerate" : ""), illustrative: true,
-          cash: "Delay cost " + $(dc.total) + " (housing " + $(dc.overlap + dc.lostRent) + ", interest " + $(dc.financing) + (dc.opportunity !== null ? ", opportunity " + $(dc.opportunity) : "") + ")",
-          liquidity: liq !== null ? "Liquid " + $(liq) + (hh.surplusConstruction === null ? " (assumes no spare income)" : "") : "—",
-          equity: cmp ? "Uncertainty Discount left: " + $(cmp.advantage) : "Ready comparable not entered: discount erosion not measurable",
+          id: "delay" + i, name: "Construction delay", desc: "Possession " + D + " months late" + (m.k.maxDelay !== null && D > m.k.maxDelay ? ": beyond the " + m.k.maxDelay + " months you'd tolerate" : ""), illustrative: true,
+          cash: "Delay cost " + $(dc.total) + " (rent while you wait " + $(dc.overlap + dc.lostRent) + ", extra interest " + $(dc.financing) + (dc.opportunity !== null ? ", lost earnings on your money " + $(dc.opportunity) : "") + ")",
+          liquidity: liq !== null ? "Savings " + $(liq) + (hh.surplusConstruction === null ? " (assuming no spare income)" : "") : "—",
+          equity: cmp ? "Saving left v a ready home: " + $(cmp.advantage) : "Price of a similar ready home not entered, so how much of the saving the delay uses up can't be measured",
           tests,
         });
       });
@@ -1130,14 +1149,14 @@
       const liq = pathAt !== null ? pathAt - m.shock : null;
       let source = "—";
       if (liq !== null) {
-        if (liq >= (m.reserve || 0)) source = "Covered from liquid assets";
-        else if (hh.F1 !== null && hh.F1 >= -Math.min(0, liq) + (m.reserve || 0)) source = "Requires selling long-term financial assets";
-        else source = "Would require selling or borrowing against property";
+        if (liq >= (m.reserve || 0)) source = "Covered from savings";
+        else if (hh.F1 !== null && hh.F1 >= -Math.min(0, liq) + (m.reserve || 0)) source = "You would have to sell long-term investments";
+        else source = "You would have to sell or borrow against property";
       }
       rows.push({
-        id: "shock", name: "Liquidity shock", desc: $(m.shock) + " needed in year " + m.shockYear,
+        id: "shock", name: "A big unexpected expense", desc: $(m.shock) + " needed in year " + m.shockYear,
         cash: "One-off " + $(m.shock),
-        liquidity: liq !== null ? "Liquid falls to " + $(liq) + " · " + source : "—",
+        liquidity: liq !== null ? "Savings fall to " + $(liq) + " · " + source : "—",
         equity: "No direct change", source,
         tests: testCash(m, { liquid: liq }),
       });
@@ -1148,11 +1167,11 @@
     if (sel.length >= 2) {
       let outflow = hh.outflow, liquid = L1, dsPct = hh.dsPct, parts = [];
       let E2 = m.E;
-      if (sel.indexOf("rate") >= 0) { const r = rows.find((x) => x.id === "rate"); if (r && r.E2) { E2 = r.E2; outflow += E2 - m.E; dsPct = m.income ? (m.existingDS + E2) / m.income : null; parts.push("rate +" + m.bump + " bps"); } }
+      if (sel.indexOf("rate") >= 0) { const r = rows.find((x) => x.id === "rate"); if (r && r.E2) { E2 = r.E2; outflow += E2 - m.E; dsPct = m.income ? (m.existingDS + E2) / m.income : null; parts.push("rates up " + (m.bump / 100) + " points"); } }
       let draw = 0;
       if (sel.indexOf("income") >= 0) { draw += burnBase(outflow) * m.incomeMonths; parts.push(m.incomeMonths + " months no income"); }
       else if (hh.surplus !== null && E2 > m.E) { const s2 = hh.surplus - (E2 - m.E); if (s2 < 0) draw += -s2 * 12; }
-      if (sel.indexOf("vacancy") >= 0 && m.R) { draw += m.vacStress * m.R; outflow = Math.max(outflow, hh.outflowGross + (E2 - m.E)); parts.push(m.vacStress + " months vacant"); }
+      if (sel.indexOf("vacancy") >= 0 && m.R) { draw += m.vacStress * m.R; outflow = Math.max(outflow, hh.outflowGross + (E2 - m.E)); parts.push(m.vacStress + " months empty"); }
       if (sel.indexOf("delay") >= 0 && m.uc) { const dc = delayCost(m, m.delays[0]); draw += dc.overlap + dc.financing; parts.push("+" + m.delays[0] + " months delay"); }
       if (sel.indexOf("shock") >= 0 && m.shock) { draw += m.shock; parts.push($(m.shock) + " shock"); }
       const fall = sel.indexOf("fall") >= 0;
@@ -1161,14 +1180,27 @@
       const eqC = (fall ? m.P * (1 - m.fall) : m.P) - m.L;
       rows.push({
         id: "compound", name: "Combined stress", desc: parts.join(" + "),
-        cash: "Net property outflow " + $(outflow) + "/mo",
-        liquidity: liquid !== null ? "Draw " + $(draw) + "; liquid " + $(liquid) : "—",
-        equity: "Equity " + $(eqC),
+        cash: "The property costs you " + $(outflow) + "/mo",
+        liquidity: liquid !== null ? "Uses " + $(draw) + " of savings, leaving " + $(liquid) : "—",
+        equity: "Your share of the home " + $(eqC),
         tests: testCash(m, { liquid, outflow, dsPct }), compound: true,
       });
     }
 
+    const cond = (r) => {
+      if (r.id === "base") return "nothing changes";
+      if (r.id === "flat") return "prices stay flat for " + years(fm / 12);
+      if (r.id === "zeroReal") return "prices only keep up with inflation";
+      if (r.id === "fall") return "the price falls " + Math.round(m.fall * 100) + "%";
+      if (r.id === "rate") return "interest rates rise by " + (m.bump / 100) + " percentage points";
+      if (r.id === "income") return "your income stops for " + months(m.incomeMonths);
+      if (r.id === "vacancy") return "the property stays empty for " + months(m.vacStress);
+      if (r.id.indexOf("delay") === 0) return "possession is " + months(m.delays[+r.id.slice(5)]) + " late";
+      if (r.id === "shock") return "you suddenly need " + $(m.shock) + " in year " + m.shockYear;
+      return "several of these happen together (" + r.desc + ")";
+    };
     rows.forEach((r) => {
+      r.cond = cond(r);
       r.tests.forEach((t) => (t.label = RL[t.id]));
       const relevant = r.tests;
       r.status = r.na ? "na" : !relevant.length ? (anyRedLine(m) ? "within-none" : "unset") : relevant.some((t) => t.breach) ? "breach" : "within";
@@ -1186,11 +1218,11 @@
 
   function leverageLabel(m, R) {
     if (!m.financed) return { label: "Not applicable", reason: "Bought without a loan." };
-    if (!cashRedLines(m)) return { label: null, reason: "No liquidity, outflow or debt-service red line set, financing stresses are described, not labelled." };
+    if (!cashRedLines(m)) return { label: null, reason: "You haven't set red lines for savings, monthly spending or EMIs, so the loan stress tests are described but not labelled." };
     const by = (id) => R.stress.find((r) => r.id === id);
     const single = ["base", "rate", "income"].map(by).filter((r) => r && r.breaches && r.breaches.some((t) => ["min_liquid", "max_outflow", "max_ds"].indexOf(t.id) >= 0));
     const comp = by("compound");
-    if (single.length) return { label: "High", reason: single.map((r) => r.name.toLowerCase() + " breaches your " + uniq(r.breaches.filter((t) => ["min_liquid", "max_outflow", "max_ds"].indexOf(t.id) >= 0).map((t) => t.label)).join(" and ")).join("; ") + "." };
+    if (single.length) return { label: "High", reason: single.map((r) => r.name.toLowerCase() + " breaks your red line on " + uniq(r.breaches.filter((t) => ["min_liquid", "max_outflow", "max_ds"].indexOf(t.id) >= 0).map((t) => t.label)).join(" and ")).join("; ") + "." };
     if (comp && comp.breaches.length) return { label: "Moderate", reason: "Single financing stresses stay within your red lines; the compound stress breaches your " + uniq(comp.breaches.map((t) => t.label)).join(" / ") + "." };
     return { label: "Low", reason: "Rate rise and income interruption" + (comp ? ", alone and combined," : "") + " stay within the red lines you set." };
   }
@@ -1198,12 +1230,12 @@
   const flat = (a) => [].concat.apply([], a);
 
   function utilityLabel(m) {
-    if (m.purpose === "investment" || m.purpose === "speculative") return { label: "Not the job of this purchase", reason: "Utility is not assessed for a financial purchase, and cannot be used to excuse weak economics." };
-    if (!m.zat) return { label: null, reason: "Zero-Appreciation Test not answered." };
+    if (m.purpose === "investment" || m.purpose === "speculative") return { label: "Not the job of this purchase", reason: "For a purchase made for money, the value of living there is not assessed, and it can't make up for weak returns." };
+    if (!m.zat) return { label: null, reason: "You haven't said whether you'd want it if prices never rose." };
     const reasons = m.utility.map((u) => UTILITY[u]).filter(Boolean);
-    if (m.zat === "yes" && reasons.length) return { label: "Strong", reason: "You would still choose this home without real appreciation, for " + list(reasons.slice(0, 3)) + "." };
+    if (m.zat === "yes" && reasons.length) return { label: "Strong", reason: "You would still choose this home even if prices only kept up with inflation, for " + list(reasons.slice(0, 3)) + "." };
     if (m.zat === "no") return { label: "Weak", reason: "By your own answer, you would not want this home if it never appreciated." };
-    return { label: "Mixed", reason: m.zat === "unsure" ? "You are unsure whether you would want it without appreciation." : "You would want it anyway, but named no specific reasons." };
+    return { label: "Mixed", reason: m.zat === "unsure" ? "You are unsure whether you would want it if prices never rose." : "You would want it anyway, but named no specific reasons." };
   }
 
   function executionLabel(m) {
@@ -1216,7 +1248,7 @@
     else if (res > 0) label = "Partially resolved";
     else label = "Unresolved";
     return { label, res, open, unk, problem, total: items.length, items,
-      reason: res + " of " + items.length + " checks resolved" + (problem ? ", " + problem + " with a problem found" : "") + (open - problem ? ", " + (open - problem) + " open" : "") + (unk ? ", " + unk + " unknown" : "") + ". The tool records status; it does not certify title." };
+      reason: res + " of " + items.length + " checks done and clear" + (problem ? ", " + problem + " with a problem found" : "") + (open - problem ? ", " + (open - problem) + " still being checked" : "") + (unk ? ", " + unk + " not checked yet" : "") + ". The X-Ray records what you tell it; it does not certify title." };
   }
 
   function cityContext(m) {
@@ -1324,7 +1356,7 @@
       const km = pos(d.km), normal = pos(d.normal), peak = pos(d.peak);
       const ratio = normal && peak ? peak / normal : null;
       const flags = [];
-      if (ratio !== null && ratio >= ACCESS_RULES.peakRatio && peak - normal >= ACCESS_RULES.peakExtraMin) flags.push("peak-sensitive (" + ratio.toFixed(1) + "× at peak)");
+      if (ratio !== null && ratio >= ACCESS_RULES.peakRatio && peak - normal >= ACCESS_RULES.peakExtraMin) flags.push("slow at rush hour (" + ratio.toFixed(1) + "× normal)");
       if (d.alt === "no") flags.push("single route");
       if (d.last_mile === "poor") flags.push("poor last mile");
       return { kind: d.kind || "other", label: d.label || DEST_KINDS[d.kind] || "Destination", km, normal, peak, ratio, lastMile: d.last_mile || "", alt: d.alt || "", flags };
@@ -1340,9 +1372,9 @@
     const live = (g) => g && g.label !== "Acceptable" && g.label !== "Not assessed";
     const constrained = live(R.access.gate) || live(R.water.gate);
     const defs = [
-      { id: "A", name: "Growth thesis works", desc: "Employment, infrastructure and demand deepen; absorption stays healthy; appreciation is supportive.", appr: m.upside, src: "your upside case" },
-      { id: "B", name: "Area develops, supply absorbs the upside", desc: "Infrastructure improves and the area becomes more useful, but competing supply keeps appreciation modest.", appr: m.thesisB, src: "Scenario B" },
-      { id: "C", name: "Thesis disappoints", desc: "Infrastructure or jobs underwhelm, " + (constrained ? "the water/access constraints you recorded persist" : "water/access constraints remain") + ", resale liquidity weakens and prices correct. Rents stop growing; selling costs " + pct(m.thesisCExit, 0) + " more.", appr: m.thesisC, rentGrowth: 0, exitPct: m.exitPct + m.thesisCExit, src: "Scenario C" },
+      { id: "A", name: "The area grows as you hope", desc: "Jobs, infrastructure and demand grow; homes here keep selling well; prices rise strongly.", appr: m.upside, src: "your upside case" },
+      { id: "B", name: "The area improves, but new building holds prices back", desc: "Roads and services improve and the area becomes more useful, but many new homes nearby keep price growth modest.", appr: m.thesisB, src: "Scenario B" },
+      { id: "C", name: "The growth doesn't come", desc: "Infrastructure or jobs fall short, " + (constrained ? "the water and access problems you recorded continue" : "water and access problems remain") + ", homes here get harder to sell and prices fall. Rents stop growing; selling costs " + pct(m.thesisCExit, 0) + " more.", appr: m.thesisC, rentGrowth: 0, exitPct: m.exitPct + m.thesisCExit, src: "Scenario C" },
     ];
     const rows = defs.map((d) => {
       const s = simulate(m, { appr: d.appr, rentGrowth: d.rentGrowth, exitPct: d.exitPct });
@@ -1366,8 +1398,8 @@
     const tDisq = items.filter((x) => x.status === "problem").map((x) => "problem found: " + x.label.charAt(0).toLowerCase() + x.label.slice(1));
     const tOpen = items.filter((x) => x.status === "open").length, tUnk = items.filter((x) => x.status === "unknown").length;
     const tConc = [];
-    if (tOpen) tConc.push(tOpen + " title/approval check" + (tOpen > 1 ? "s" : "") + " open");
-    if (tUnk) tConc.push(tUnk + " title/approval check" + (tUnk > 1 ? "s" : "") + " not yet verified");
+    if (tOpen) tConc.push(tOpen + " title or approval check" + (tOpen > 1 ? "s" : "") + " still being checked");
+    if (tUnk) tConc.push(tUnk + " title or approval check" + (tUnk > 1 ? "s" : "") + " not checked yet");
     const title = gateOf("title", "Title & approvals", tDisq, tConc, [], false,
       "Potential disqualifier: any title or approval check marked 'problem found'. Concern: any check open or unverified. Acceptable: all resolved. The tool records status; it does not certify title.");
 
@@ -1375,7 +1407,7 @@
     const cashIds = ["min_liquid", "max_outflow", "max_ds"];
     const fDisq = [], fConc = [];
     if (base && base.breaches.some((t) => cashIds.indexOf(t.id) >= 0)) fDisq.push("the base case already breaches your " + uniq(base.breaches.filter((t) => cashIds.indexOf(t.id) >= 0).map((t) => t.label)).join(" and "));
-    if (R.hh.shortfall > 0) fDisq.push("the cash needed exceeds your liquid and financial assets by " + money(R.hh.shortfall, m.ccy));
+    if (R.hh.shortfall > 0) fDisq.push("the cash needed is more than your savings and investments by " + money(R.hh.shortfall, m.ccy));
     if (m.thesisCSurvive === "no") fDisq.push("you said your finances and plans would not survive Scenario C");
     const stressed = R.stress.filter((r) => r.id !== "base" && r.breaches && r.breaches.some((t) => cashIds.indexOf(t.id) >= 0));
     if (stressed.length) fConc.push(list(stressed.map((r) => r.name.toLowerCase())) + " breach" + (stressed.length === 1 ? "es" : "") + " a cash-flow red line");
@@ -1401,7 +1433,7 @@
     }).filter((r) => r.rating || r.importance);
     rows.sort((a, b) => (imp[a.importance] === undefined ? 3 : imp[a.importance]) - (imp[b.importance] === undefined ? 3 : imp[b.importance]));
     const fd = R.apprDep.primary;
-    const financial = { label: "Financial attractiveness", text: R.assetCharacter + (fd && fd.label ? "; appreciation dependency " + fd.label.toLowerCase() : "") + (R.rental ? "; net yield " + pct(R.rental.netYield, 1) : "") + (R.rentVsOwn && m.purpose === "home" ? "; owning v renting at your base case: " + money(R.rentVsOwn.base.ownerWealth - R.rentVsOwn.base.renterWealth, m.ccy) : "") };
+    const financial = { label: "The money side", text: "Return " + R.assetCharacter.toLowerCase() + (fd && fd.label ? "; reliance on price growth " + fd.label.toLowerCase() : "") + (R.rental ? "; rent after costs " + pct(R.rental.netYield, 1) + " of the price a year" : "") + (R.rentVsOwn && m.purpose === "home" ? "; owning v renting at your base case: " + money(R.rentVsOwn.base.ownerWealth - R.rentVsOwn.base.renterWealth, m.ccy) : "") };
     return { rows, financial, assessed: rows.length > 0 };
   }
 
@@ -1419,38 +1451,38 @@
     if (m.uc && (R.execution.label !== "Resolved" || (be !== null && isFinite(be)))) {
       const d0 = R.uc.delays[0].cmp;
       return { id: "uc", pair: ["Lower under-construction price", "unresolved execution and delay risk"],
-        text: "You are exchanging a lower price" + (d0 ? " (" + $(d0.sticker) + " below the ready comparable)" : "") + " for unresolved execution and delay risk" + (be !== null && isFinite(be) ? ": about " + months(be) + " of delay would consume the advantage." : ".") };
+        text: "You get a lower price" + (d0 ? " (" + $(d0.sticker) + " below a similar ready home)" : "") + " in exchange for the risk that the project is late or goes wrong" + (be !== null && isFinite(be) ? ". About " + months(be) + " of delay would use up the saving." : ".") };
     }
     // 2. survivability
     if (m.financed && (R.leverage.label === "High" || R.leverage.label === "Moderate")) {
-      return { id: "leverage", pair: ["Higher leverage", "greater cash-flow fragility"],
-        text: "You are exchanging less capital upfront (a loan of " + pct(m.LTV, 0) + " of the price) for a thinner margin of error: " + R.leverage.reason.charAt(0).toLowerCase() + R.leverage.reason.slice(1) };
+      return { id: "leverage", pair: ["Borrowing more", "less room if things go wrong"],
+        text: "You put in less of your own money (the loan is " + pct(m.LTV, 0) + " of the price) in exchange for a thinner margin of error if rates rise or income stops." };
     }
     // 3. appreciation dependency
     const fd = R.apprDep.financial;
     if (fd && (fd.label === "High" || fd.label === "Moderate") && m.purpose !== "home") {
-      return { id: "yield", pair: ["Low current yield", "dependence on future appreciation"],
-        text: "You are accepting " + (R.rental ? "a " + pct(R.rental.netYield, 1) + " net yield today" : "little current income") + " in exchange for dependence on future appreciation: " + fd.reason.charAt(0).toLowerCase() + fd.reason.slice(1) };
+      return { id: "yield", pair: ["Little rent today", "relying on prices rising later"],
+        text: "You accept " + (R.rental ? "rent after costs of only " + pct(R.rental.netYield, 1) + " of the price a year" : "little income today") + " in exchange for depending on prices rising later." };
     }
     // 4. liquidity / concentration
     const hh = R.hh;
     if (m.selfUse && R.utility.label === "Strong" && hh.before && hh.after) {
-      return { id: "utility-liquidity", pair: ["Housing utility", "liquidity and financial optionality"],
-        text: "You are deliberately exchanging liquid financial optionality (liquid assets " + $(hh.before.liquid) + " → " + $(hh.after.liquid) + ") for housing permanence you expect to use for " + years(m.H) + "." };
+      return { id: "utility-liquidity", pair: ["A home you value", "less savings to fall back on"],
+        text: "You are turning savings into a home: savings you can reach go from " + $(hh.before.liquid) + " to " + $(hh.after.liquid) + ", in exchange for a home you expect to live in for " + years(m.H) + "." };
     }
     if (hh.before && hh.after && hh.after.equityShare !== null && (hh.before.equityShare === null || hh.after.equityShare > hh.before.equityShare + 0.05)) {
-      return { id: "concentration", pair: ["Concentrated property wealth", "lower balance-sheet flexibility"],
-        text: "You are concentrating wealth in property: real-estate equity moves from " + pct(hh.before.equityShare || 0, 0) + " to " + pct(hh.after.equityShare, 0) + " of net worth: in exchange for less balance-sheet flexibility." };
+      return { id: "concentration", pair: ["More of your wealth in property", "less money you can move quickly"],
+        text: "More of your wealth sits in property: from " + pct(hh.before.equityShare || 0, 0) + " to " + pct(hh.after.equityShare, 0) + " of your net worth, leaving less you can move or use quickly." };
     }
     // 5. utility / consumption
     if (m.enoughPrice && m.enoughPrice < m.P) {
       return { id: "more-house", pair: ["More house", "a larger Housing-Consumption Premium" + (m.fi ? " and later financial independence" : "")],
-        text: "You are choosing " + $(m.P - m.enoughPrice) + " more house than the home you said would be enough, buying " + (R.utility.label === "Strong" ? list(m.utility.map((u) => UTILITY[u]).slice(0, 2)) : "more space or location") + " with capital that would otherwise stay flexible." };
+        text: "You are spending " + $(m.P - m.enoughPrice) + " more than the home you said would be enough, to get " + (R.utility.label === "Strong" ? list(m.utility.map((u) => UTILITY[u]).slice(0, 2)) : "more space or a better location") + ", with money that would otherwise stay free." };
     }
     // 6. market context
     if (m.cityStage === "mature") return { id: "mature", pair: ["Mature, certain location", "higher starting valuation"], text: "You are paying for an established, certain location, which usually means a higher starting valuation and less transformational upside." };
-    if (m.cityStage === "early") return { id: "early", pair: ["Early-stage location", "uncertain transformation"], text: "You are buying optionality in a location still being transformed: with more uncertainty about whether that transformation arrives, and when." };
-    return { id: "none", pair: [], text: "No single dominant tension emerges from the inputs entered; the trade-offs below are spread across several dimensions." };
+    if (m.cityStage === "early") return { id: "early", pair: ["An area still being developed", "no certainty it turns out as planned"], text: "You are betting on an area that is still changing, with real uncertainty about whether the promised improvements arrive, and when." };
+    return { id: "none", pair: [], text: "No single trade-off stands out from what you have entered; they are spread across several areas." };
   }
 
   function worksIf(m, R) {
@@ -1458,35 +1490,35 @@
     const c = [];
     const hh = R.hh, base = R.stress.find((r) => r.id === "base");
     if (m.uc && R.uc && R.uc.breakEven !== null && R.uc.breakEven > 0)
-      c.push({ pri: 1, text: "possession arrives within about " + (isFinite(R.uc.breakEven) ? months(R.uc.breakEven) : "ten years") + " of the promised date: the point at which delay costs consume the under-construction advantage." });
+      c.push({ pri: 1, text: "possession arrives within about " + (isFinite(R.uc.breakEven) ? months(R.uc.breakEven) : "ten years") + " of the promised date: after that, the costs of delay use up what you save by buying before it is built." });
     if (R.execution.label !== "Resolved" && R.execution.total)
       c.push({ pri: 1, text: "the " + (R.execution.open + R.execution.unk) + " open or unknown legal/project checks come back clean before you commit." });
     if (hh.L1 !== null && m.reserve !== null && base && !base.breaches.some((t) => t.id === "min_liquid"))
-      c.push({ pri: 2, text: "liquid assets stay above the " + $(m.reserve) + " floor you set: they start at " + $(hh.L1) + " after purchase." });
+      c.push({ pri: 2, text: "your savings stay above the " + $(m.reserve) + " minimum you set: they start at " + $(hh.L1) + " after purchase." });
     const rate = R.stress.find((r) => r.id === "rate");
     if (rate && !rate.na && rate.status === "within")
-      c.push({ pri: 2, text: "rates rise no more than the tested " + m.bump + " bps; even then the EMI of " + $(rate.E2) + " stays within your limits." });
+      c.push({ pri: 2, text: "interest rates rise no more than the tested " + (m.bump / 100) + " percentage points; even then the EMI of " + $(rate.E2) + " stays within your limits." });
     const fd = R.apprDep.financial;
     if (fd && fd.required && fd.required.bound === null && fd.required.value > 0)
       c.push({ pri: 3, text: "prices grow at least about " + pct(fd.required.value) + " a year: what " + fd.objective + " requires." });
     if (R.rentVsOwn && m.purpose === "home" && R.rentVsOwn.base.ownerWealth >= R.rentVsOwn.base.renterWealth)
-      c.push({ pri: 3, text: "appreciation reaches roughly your base case: at that rate owning ends at least as wealthy as renting the equivalent home" + (R.rentVsOwn.breakEven && R.rentVsOwn.breakEven.bound === null ? " (break-even about " + pct(R.rentVsOwn.breakEven.value) + " a year)" : "") + "." });
+      c.push({ pri: 3, text: "prices rise roughly as fast as your base case: at that rate owning ends at least as well off as renting a similar home" + (R.rentVsOwn.breakEven && R.rentVsOwn.breakEven.bound === null ? " (owning catches up at about " + pct(R.rentVsOwn.breakEven.value) + " a year)" : "") + "." });
     if (R.rental && R.rental.afterDebt >= 0)
-      c.push({ pri: 3, text: "rent keeps covering costs and debt service: after-debt cash flow is " + $(R.rental.afterDebt) + " a year, so appreciation is not needed just to carry it." });
+      c.push({ pri: 3, text: "rent keeps covering the running costs and loan payments: after them you keep " + $(R.rental.afterDebt) + " a year, so you don't need prices to rise just to afford holding it." });
     if (isFinite(R.frictionYears) && m.H >= R.frictionYears)
-      c.push({ pri: 4, text: "you really do hold for " + years(m.H) + ": at your base appreciation it takes about " + years(R.frictionYears) + " for the sale price to absorb the " + pct(R.roundTripFriction, 0) + " round-trip transaction cost." });
+      c.push({ pri: 4, text: "you really do hold for " + years(m.H) + ": at your base case for price growth it takes about " + years(R.frictionYears) + " for price gains to cover the " + pct(R.roundTripFriction, 0) + " of the price lost to buying and selling costs." });
     if (R.utility.label === "Strong")
-      c.push({ pri: 5, text: "you keep valuing " + list(m.utility.map((u) => UTILITY[u]).slice(0, 3)) + " even if the home only keeps pace with inflation: as you said in the Zero-Appreciation Test." });
+      c.push({ pri: 5, text: "you keep valuing " + list(m.utility.map((u) => UTILITY[u]).slice(0, 3)) + " even if the home only keeps pace with inflation, as you said." });
     const gA = R.gates.find((x) => x.id === "access"), gW = R.gates.find((x) => x.id === "water");
     if (gA.label === "Acceptable" && gW.label === "Acceptable")
       c.push({ pri: 4, text: "the access and water arrangements you've recorded keep holding: documented, year-round access and a water supply with a fallback." });
     const tc = R.thesis.rows.find((x) => x.id === "C");
     if (m.thesisCSurvive === "yes" && tc && tc.externalToExit === 0)
-      c.push({ pri: 3, text: "even if the location thesis disappoints (Scenario C, " + pct(m.thesisC) + " a year, weaker resale), you could exit without adding cash, and you've said your plans survive it." });
+      c.push({ pri: 3, text: "even if the growth you expect doesn't come (Scenario C: prices " + pct(m.thesisC) + " a year, harder to sell), you could exit without adding cash, and you've said your plans survive it." });
     if (m.thesisBHappy === "yes")
-      c.push({ pri: 5, text: "you stay content owning it even if the area develops but new supply caps appreciation (Scenario B, " + pct(m.thesisB) + " a year): as you said." });
+      c.push({ pri: 5, text: "you stay content owning it even if the area improves but new building nearby holds prices back (Scenario B, " + pct(m.thesisB) + " a year): as you said." });
     if (R.city && R.city.tailwind.length && (m.engines.indexOf("jobs") >= 0 || m.engines.indexOf("infrastructure") >= 0))
-      c.push({ pri: 6, text: "the local " + R.city.tailwind.slice(0, 2).join(" and ").toLowerCase() + " you see as tailwinds keep supporting this micro-market, and are not already fully in today's price." });
+      c.push({ pri: 6, text: "the local " + R.city.tailwind.slice(0, 2).join(" and ").toLowerCase() + " that you see helping this area keep doing so, and are not already fully in today's price." });
     return c.sort((a, b) => a.pri - b.pri).slice(0, 3);
   }
 
@@ -1494,32 +1526,38 @@
     const $ = (v) => money(v, m.ccy);
     const c = [];
     const ex = R.execution;
-    if (ex.open + ex.unk > 0) c.push({ pri: 1, text: "any of the " + (ex.open + ex.unk) + " unresolved legal/project checks turns out badly; they remain open or unknown today." });
+    if (ex.open + ex.unk > 0) {
+      // One risk, naming the open items from the reader's own checklist, each with its status.
+      const ST = { open: "being checked", unknown: "not checked yet", problem: "problem found" };
+      const items = ex.items.filter((x) => x.status !== "resolved").map((x) => (x.short || x.label) + " (" + (ST[x.status] || "not checked yet") + ")");
+      const shown = items.length <= 4 ? items.join("; ") : items.slice(0, 3).join("; ") + "; and " + (items.length - 3) + " more";
+      c.push({ pri: 1, text: (items.length === 1 ? "the one " + (m.uc ? "legal or project check" : "legal check") + " on your list that isn't cleared yet turns up a problem: " : "any of the " + items.length + (m.uc ? " legal or project checks" : " legal checks") + " on your list that aren't cleared yet turns up a problem: ") + shown + "." });
+    }
     if (m.uc && R.uc && R.uc.breakEven !== null && isFinite(R.uc.breakEven))
-      c.push({ pri: 1, text: (R.uc.breakEven === 0 ? "you value the price gap alone; even on time, waiting costs exceed the advantage over a ready comparable." : "possession slips beyond about " + months(R.uc.breakEven) + ": the delay costs then exceed the price advantage over a ready comparable" + (m.k.maxDelay !== null && R.uc.breakEven <= m.k.maxDelay ? ", inside the " + m.k.maxDelay + "-month delay you said you would tolerate" : "") + ".") });
+      c.push({ pri: 1, text: (R.uc.breakEven === 0 ? "you value the lower price alone; even on time, the costs of waiting are more than you save against a similar ready home." : "possession slips beyond about " + months(R.uc.breakEven) + ": the costs of delay are then more than you save against a similar ready home" + (m.k.maxDelay !== null && R.uc.breakEven <= m.k.maxDelay ? ", inside the " + m.k.maxDelay + "-month delay you said you would accept" : "") + ".") });
     const fdx = R.apprDep.financial;
     R.stress.filter((r) => r.status === "breach" && r.id !== "base" && !r.compound).forEach((r) => {
       const apprOnly = r.id === "flat" || r.id === "zeroReal";
       if (apprOnly && fdx && (fdx.label === "High" || fdx.label === "Moderate")) return; // covered by the appreciation condition
-      c.push({ pri: apprOnly ? 3 : 2, text: r.name.toLowerCase() + " (" + r.desc.toLowerCase() + "): it breaches your " + uniq(r.breaches.map((t) => t.label)).join(" and ") + " (" + r.breaches[0].detail + ")." });
+      c.push({ pri: apprOnly ? 3 : 2, text: r.cond + ": that breaks your red line on " + uniq(r.breaches.map((t) => t.label)).join(" and on ") + " (" + r.breaches[0].detail + ")." });
     });
     const base = R.stress.find((r) => r.id === "base");
-    if (base && base.status === "breach" && base.breaches.some((t) => t.id !== "legal")) c.unshift({ pri: 2, text: "nothing changes at all: the base case already breaches your " + uniq(base.breaches.filter((t) => t.id !== "legal").map((t) => t.label)).join(" and ") + " (" + base.breaches.filter((t) => t.id !== "legal")[0].detail + ")." });
+    if (base && base.status === "breach" && base.breaches.some((t) => t.id !== "legal")) c.unshift({ pri: 2, text: "nothing changes at all: as things stand it already breaks your red line on " + uniq(base.breaches.filter((t) => t.id !== "legal").map((t) => t.label)).join(" and on ") + " (" + base.breaches.filter((t) => t.id !== "legal")[0].detail + ")." });
     const comp = R.stress.find((r) => r.compound);
     if (comp && comp.status === "breach" && !R.stress.some((r) => r.status === "breach" && !r.compound && r.id !== "base"))
-      c.push({ pri: 2, text: "ordinary disappointments arrive together (" + comp.desc + "); combined, they breach your " + uniq(comp.breaches.map((t) => t.label)).join(" and ") + "." });
+      c.push({ pri: 2, text: "ordinary disappointments arrive together (" + comp.desc + "): combined, they break your red line on " + uniq(comp.breaches.map((t) => t.label)).join(" and on ") + "." });
     const fd = R.apprDep.financial;
     if (fd && (fd.label === "High" || fd.label === "Moderate"))
-      c.push({ pri: 3, text: "appreciation disappoints: " + (fd.required && fd.required.bound === null ? "below about " + pct(fd.required.value) + " a year the case misses " + fd.objective : fd.reason.toLowerCase()) + "." });
+      c.push({ pri: 3, text: "prices rise more slowly than hoped: " + (fd.required && fd.required.bound === null ? "below about " + pct(fd.required.value) + " a year it misses " + fd.objective : fd.reason.charAt(0).toLowerCase() + fd.reason.slice(1)) + (fd.required && fd.required.bound === null ? "." : "") });
     if (R.rentVsOwn && m.purpose === "home") {
       const rb = R.rentVsOwn.base, be = R.rentVsOwn.breakEven;
       if (rb.renterWealth > rb.ownerWealth)
-        c.push({ pri: 3, text: "you judge it purely financially: at your base appreciation, renting the equivalent home" + (m.altInvests ? " and investing the difference" : "") + " ends about " + $(rb.renterWealth - rb.ownerWealth) + " wealthier" + (be && be.bound === null ? "; owning catches up only at about " + pct(be.value) + " a year" : "") + ". That gap is what the utility is costing you." });
+        c.push({ pri: 3, text: "you judge it on money alone: at your base case for price growth, renting a similar home" + (m.altInvests ? " and investing the difference" : "") + " leaves you about " + $(rb.renterWealth - rb.ownerWealth) + " better off" + (be && be.bound === null ? "; owning catches up only if prices rise about " + pct(be.value) + " a year" : "") + ". That gap is what you pay for the benefits of owning and living there." });
     }
     if (R.rental && R.rental.afterDebt < 0)
-      c.push({ pri: 3, text: "rent alone has to carry the property, and it doesn't: after-debt cash flow is " + $(R.rental.afterDebt) + " a year, funded from your income." });
+      c.push({ pri: 3, text: "rent alone has to pay for the property, and it doesn't: after running costs and loan payments the rent leaves " + $(R.rental.afterDebt) + " a year, which you cover from your income." });
     if (isFinite(R.frictionYears) ? m.H < R.frictionYears : true)
-      c.push({ pri: 4, text: "you sell within " + (isFinite(R.frictionYears) ? "about " + years(R.frictionYears) : "your holding period") + ": before then, transaction friction of " + pct(R.roundTripFriction, 0) + " of the price dominates the outcome" + (m.moveRisk === "likely" || m.moveRisk === "plausible" ? ", and you rate a move as " + m.moveRisk : "") + "." });
+      c.push({ pri: 4, text: "you sell within " + (isFinite(R.frictionYears) ? "about " + years(R.frictionYears) : "your holding period") + ": before then, buying and selling costs of " + pct(R.roundTripFriction, 0) + " of the price outweigh any price gain" + (m.moveRisk === "likely" || m.moveRisk === "plausible" ? ", and you rate a move as " + m.moveRisk : "") + "." });
     else if (m.moveRisk === "likely" || m.moveRisk === "plausible")
       c.push({ pri: 4, text: "the move you rate as " + m.moveRisk + " forces an early sale into whatever market exists then." });
     R.gates.filter((g) => g.id === "access" || g.id === "water").forEach((g) => {
@@ -1528,47 +1566,56 @@
     });
     const tC = R.thesis.rows.find((x) => x.id === "C");
     if (tC && (m.thesisCSurvive === "no" || m.thesisCSurvive === "unsure" || tC.externalToExit > 0))
-      c.push({ pri: m.thesisCSurvive === "no" ? 1 : 2, text: "the location thesis disappoints (Scenario C: " + pct(m.thesisC) + " a year, weaker resale): equity at sale would be " + money(tC.eqSale, m.ccy) + (tC.externalToExit > 0 ? ", so exiting needs " + money(tC.externalToExit, m.ccy) + " of other cash" : "") + (m.thesisCSurvive ? "; you said you " + (m.thesisCSurvive === "no" ? "could not survive it" : "are unsure you'd survive it") : "") + "." });
+      c.push({ pri: m.thesisCSurvive === "no" ? 1 : 2, text: "the growth you expect doesn't come (Scenario C: prices " + pct(m.thesisC) + " a year, harder to sell): what you keep after selling and repaying the loan would be " + money(tC.eqSale, m.ccy) + (tC.externalToExit > 0 ? ", so selling would need " + money(tC.externalToExit, m.ccy) + " of your own money on top" : "") + (m.thesisCSurvive ? "; you said you " + (m.thesisCSurvive === "no" ? "could not survive it" : "are unsure you'd survive it") : "") + "." });
     if (m.thesisBHappy === "no")
-      c.push({ pri: 3, text: "the area develops but new supply absorbs the upside (Scenario B, " + pct(m.thesisB) + " a year): you said you would not be happy owning it then." });
+      c.push({ pri: 3, text: "the area improves but new building nearby holds prices back (Scenario B, " + pct(m.thesisB) + " a year): you said you would not be happy owning it then." });
     const shock = R.stress.find((r) => r.id === "shock");
     if (shock && /^(Requires|Would)/.test(shock.source || ""))
       c.push({ pri: 4, text: "you need " + $(m.shock) + " in year " + m.shockYear + ": " + shock.source.toLowerCase() + "." });
     if (R.utility.label === "Weak" || R.utility.label === "Mixed")
-      c.push({ pri: 5, text: "the home's appeal fades without price gains: your Zero-Appreciation answer suggests the utility case alone may not hold it." });
+      c.push({ pri: 5, text: "the home's appeal fades without price gains: your answer on whether you'd want it if prices never rose suggests living there alone may not be enough." });
     return dedupe(c.sort((a, b) => a.pri - b.pri)).slice(0, 3);
   }
   const dedupe = (a) => a.filter((x, i) => a.findIndex((y) => y.text === x.text) === i);
 
   function openQuestions(m, R) {
     const q = [];
-    R.execution.items.filter((x) => x.status !== "resolved").forEach((x) => q.push({ kind: "Diligence", text: x.label + ": " + (x.status === "problem" ? "problem found" : x.status === "open" ? "open" : "status unknown") }));
+    R.execution.items.filter((x) => x.status !== "resolved").forEach((x) => q.push({ kind: "Checks", text: x.label + ": " + (x.status === "problem" ? "problem found" : x.status === "open" ? "still being checked" : "not checked yet") }));
     if (!R.water.assessed) q.push({ kind: "Water", text: "Water security not recorded: source, reliability, quality, fallback and dependency are unknown, not assumed." });
     else {
       R.water.chain.filter((x) => x.status === "Unknown").forEach((x) => q.push({ kind: "Water", text: x.step + " unknown." }));
-      if (R.water.groundwaterUnknown) q.push({ kind: "Water", text: "Groundwater trend unknown: borewell depth alone cannot establish water security." });
+      if (R.water.groundwaterUnknown) q.push({ kind: "Water", text: "Whether the groundwater level is falling is unknown: borewell depth alone cannot show the water supply is secure." });
     }
     if (!R.access.assessed) q.push({ kind: "Access", text: "Physical access not recorded: road type, last-mile quality and year-round use." });
-    if (!R.effective.assessed && m.selfUse) q.push({ kind: "Access", text: "Effective access not assessed: travel times to the places your household needs to reach." });
-    if (m.zat === "yes" && m.thesisBHappy === "no") q.push({ kind: "Objective", text: "You'd want the home without real appreciation, but not under Scenario B: worth reconciling which is true." });
-    if (R.thesis.relevant && !R.thesis.answered) q.push({ kind: "Scenario", text: "Location-thesis questions unanswered: would you be happy under Scenario B, and can you survive Scenario C?" });
+    if (!R.effective.assessed && m.selfUse) q.push({ kind: "Access", text: "Travel times not entered: how long it takes to reach the places your household needs." });
+    if (m.zat === "yes" && m.thesisBHappy === "no") q.push({ kind: "Objective", text: "You said you'd want the home even if prices only kept up with inflation, but not under Scenario B (new building holds prices back). Worth reconciling which is true." });
+    if (R.thesis.relevant && !R.thesis.answered) q.push({ kind: "Scenario", text: "Questions about the area's future not answered: would you be happy under Scenario B, and could you cope with Scenario C?" });
     if (R.evidence.label === "Insufficient" || R.evidence.label === "Weak") q.push({ kind: "Price", text: "Comparable evidence is " + R.evidence.label.toLowerCase() + ": add completed transactions to test the price." });
-    else if (R.evidence.oldest > EVIDENCE_RULES.recentMonths) q.push({ kind: "Price", text: "Some comparables are over " + EVIDENCE_RULES.recentMonths + " months old (Time Spread)." });
+    else if (R.evidence.oldest > EVIDENCE_RULES.recentMonths) q.push({ kind: "Price", text: "Some of the recent sales you entered are over " + EVIDENCE_RULES.recentMonths + " months old (Time Spread)." });
     if (!m.acqKnown) q.push({ kind: "Costs", text: "Acquisition costs not entered: returns and housing cost are incomplete." });
     if (!m.ownerKnown) q.push({ kind: "Costs", text: "Annual owner costs not entered: returns and housing cost are incomplete." });
     if (!m.exitKnown) q.push({ kind: "Costs", text: "Exit / selling costs not entered: sale proceeds overstated." });
+    if (m.defaulted.indexOf("acq") >= 0) q.push({ kind: "Costs", text: "Purchase-related costs like registration and stamp duty use a default of " + DEFAULT_COSTS.acqPct + "% of the price. Enter the actual amounts under Refine, The property and its costs." });
+    if (m.defaulted.indexOf("owner") >= 0) q.push({ kind: "Costs", text: "Upkeep (maintenance, property tax, insurance, repairs) uses a default of " + DEFAULT_COSTS.ownerPct + "% of the price a year. Enter the actual amounts under Refine, The property and its costs." });
+    if (m.defaulted.indexOf("exit") >= 0) q.push({ kind: "Costs", text: "Selling costs use a default of " + DEFAULT_COSTS.exitPct + "% of the sale price." });
     if (m.selfUse && !m.Req) q.push({ kind: "Rent", text: "Equivalent market rent not entered: rent-v-own and imputed-housing comparisons withheld." });
     if (m.letting && !m.R) q.push({ kind: "Rent", text: "Expected rent not entered: rental P&L withheld." });
-    if (m.living === null) q.push({ kind: "Household", text: "Monthly living expenses not entered: household surplus and income-interruption burn are incomplete." });
-    if (m.liquid0 === null || m.fin0 === null) q.push({ kind: "Household", text: "Liquid and financial assets needed for the balance sheet." });
+    if (m.living === null) q.push({ kind: "Household", text: "Monthly living costs not entered: what is left over each month, and how long savings last if income stops, can't be fully worked out." });
+    if (m.liquid0 === null || m.fin0 === null) q.push({ kind: "Household", text: "Savings and investments not entered: they are needed to show your wealth before and after buying." });
     if (R.city.insufficient) q.push({ kind: "City", text: "No city signals entered: the City layer is shown as insufficient data, not inferred." });
-    if (m.infl === null) q.push({ kind: "Scenario", text: "No inflation scenario: real returns and the zero-real test withheld." });
+    if (m.infl === null) q.push({ kind: "Scenario", text: "No inflation rate entered: returns after inflation, and the 'prices only keep up with inflation' test, are not shown." });
     if (m.uc && !m.Rp) q.push({ kind: "Under construction", text: "No ready comparable price: the Uncertainty Discount cannot be measured." });
-    if (m.uc && !m.scheduleEntered) q.push({ kind: "Under construction", text: "Payment schedule not entered: an illustrative construction-linked plan is used." });
+    if (m.uc && !m.scheduleEntered) q.push({ kind: "Under construction", text: "Payment schedule not entered: an example plan, paid in stages as construction progresses, is used." });
     if (m.uc && !m.developer) q.push({ kind: "Under construction", text: "Developer not named: delivery record cannot be reviewed." });
     if (R.fire.status === "Not assessed" && m.fi) q.push({ kind: "FI", text: R.fire.reason });
-    q.push({ kind: "Tax", text: "Taxes on rent and capital gains are not modelled unless you entered them as exit tax." });
+    q.push({ kind: "Tax", text: "Tax on rent and on the profit when you sell is not included, unless you entered a tax on sale." });
     return q;
+  }
+
+  // "if prices stay flat for 5 years, your red line on X breaks; and if …"
+  function breachClauses(rows) {
+    const shown = rows.slice(0, 2).map((r) => "if " + r.cond + ", your red line on " + uniq(r.breaches.map((t) => t.label)).join(" and on ") + " breaks");
+    return shown.join("; and ") + (rows.length > 2 ? " (and in " + (rows.length - 2) + " more of the tested situations)" : "");
   }
 
   function statement(m, R) {
@@ -1576,42 +1623,152 @@
     const parts = [];
     let what;
     if (m.purpose === "home") {
-      what = R.utility.label === "Strong" ? "primarily a high-utility housing purchase" : R.utility.label === "Weak" ? "a home purchase in which, by your own Zero-Appreciation answer, the financial case is doing much of the work" : "primarily a housing purchase whose utility case is still " + (R.utility.label ? R.utility.label.toLowerCase() : "unstated");
+      what = R.utility.label === "Strong" ? "mainly a home to live in, which you value for more than its price" : R.utility.label === "Weak" ? "a home where, by your own answer, the hope of prices rising is doing much of the work" : R.utility.label ? "mainly a home to live in; how much you value living there is still " + R.utility.label.toLowerCase() : "a home you plan to live in";
     } else if (m.purpose === "investment") {
-      what = (R.assetCharacter === "Income-led" ? "an income-led" : R.assetCharacter === "Appreciation-led" ? "an appreciation-led" : "a rent-plus-appreciation") + " investment property";
-    } else if (m.purpose === "mixed") what = "a mixed purchase: a home with a material investment objective";
-    else what = "an appreciation-led, resale-oriented purchase";
+      what = "an investment property that earns " + (R.assetCharacter === "Mostly from rent" ? "mostly from rent" : R.assetCharacter === "Mostly from price growth" ? "mostly from prices rising" : "from both rent and prices rising");
+    } else if (m.purpose === "mixed") what = "a home to live in that is also meant to be a serious investment";
+    else what = "a purchase made mainly to sell later at a higher price";
     let s1 = "This is " + what + (m.uc ? ", bought under construction" : "") + ", " + (m.financed ? "financed with a loan of " + pct(m.LTV, 0) + " of the price" : "bought without a loan");
-    if (R.rental) s1 += ", with a net rental yield of " + pct(R.rental.netYield, 1) + " at today's price";
-    parts.push(s1 + ".");
+    if (R.rental) s1 += ", with rent after costs of " + pct(R.rental.netYield, 1) + " of the price a year";
+    R.lead = s1 + ".";
+    // One line per theme, each with its own label, so the reader sees where the subject changes.
+    const add = (k, t) => parts.push({ k, t });
+    add("What it is", s1 + ".");
 
     const gd = R.gates.filter((g) => g.label === "Potential disqualifier"), gc = R.gates.filter((g) => g.label === "Concern");
-    if (gd.length) parts.push("Fundamental gate" + (gd.length > 1 ? "s" : "") + ": " + list(gd.map((g) => g.name.toLowerCase())) + (gd.length > 1 ? " are potential disqualifiers" : " is a potential disqualifier") + " (" + gd[0].disq[0] + "): nothing else in this profile offsets " + (gd.length > 1 ? "them" : "it") + ".");
-    else if (gc.length === R.gates.length) parts.push("No fundamental gate is a potential disqualifier, but all four carry concerns.");
-    else if (gc.length) parts.push("No fundamental gate is a potential disqualifier; " + list(gc.map((g) => g.name.toLowerCase())) + (gc.length > 1 ? " carry concerns" : " carries a concern") + ".");
+    if (gd.length) add("Fundamental checks", list(gd.map((g) => g.name)) + (gd.length > 1 ? " are potential disqualifiers" : " is a potential disqualifier") + " (" + gd[0].disq[0] + "). Nothing else in this profile offsets " + (gd.length > 1 ? "them" : "it") + ".");
+    else if (gc.length === R.gates.length) add("Fundamental checks", "None is a potential disqualifier, but all four need attention.");
+    else if (gc.length) add("Fundamental checks", "None is a potential disqualifier. " + list(gc.map((g) => g.name)) + (gc.length > 1 ? " need" : " needs") + " attention.");
+    else if (R.gates.every((g) => g.label === "Acceptable")) add("Fundamental checks", "All four are acceptable.");
 
     const base = R.stress.find((r) => r.id === "base");
     const breached = R.stress.filter((r) => r.status === "breach" && r.id !== "base");
-    if (!R.redLinesSet) parts.push("You have not set any red lines, so the stress results are described rather than tested against your own limits.");
-    else if (base.status === "breach") {
-      const legal = base.breaches.find((t) => t.id === "legal"), other = base.breaches.filter((t) => t.id !== "legal");
-      if (legal) { const n = m.diligenceItems.filter((x) => m.k.legal.indexOf(x.id) >= 0 && x.status !== "resolved").length; parts.push("Before anything else: " + n + " item" + (n > 1 ? "s" : "") + " you said must be resolved before proceeding " + (n > 1 ? "are" : "is") + " still open."); }
-      if (other.length) parts.push((legal ? "And even" : "Even") + " the base case breaches your " + uniq(other.map((t) => t.label)).join(" and ") + ".");
-      if (!other.length && breached.length) parts.push("Beyond that, the " + list(breached.slice(0, 2).map((r) => r.name.toLowerCase() + " scenario")) + " breach" + (breached.length === 1 ? "es" : "") + " your " + uniq(flat(breached.slice(0, 2).map((r) => r.breaches.map((t) => t.label)))).join(" and ") + ".");
+    const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+    if (!R.redLinesSet) add("Your red lines", "None set, so the stress tests describe what happens without testing it against your own limits.");
+    else {
+      const legal = base.status === "breach" && base.breaches.find((t) => t.id === "legal");
+      const other = base.status === "breach" ? base.breaches.filter((t) => t.id !== "legal") : [];
+      if (legal) {
+        const open = m.diligenceItems.filter((x) => m.k.legal.indexOf(x.id) >= 0 && x.status !== "resolved").map((x) => x.short || x.label);
+        add("Must be cleared first", "You said " + (open.length > 1 ? "these checks" : "this check") + " must be cleared before you go ahead, and " + (open.length > 1 ? "they aren't" : "it isn't") + " yet: " + list(open) + ".");
+      }
+      // Only add situations that break a red line the base case doesn't already break.
+      const baseIds = other.map((t) => t.id), extra = breached.filter((r) => r.breaches.some((t) => baseIds.indexOf(t.id) < 0));
+      if (other.length) add("Your red lines", "Even as things stand, it breaks your red line on " + uniq(other.map((t) => t.label)).join(" and on ") + "." + (extra.length ? " " + cap(breachClauses(extra)) + "." : ""));
+      else if (breached.length) add("Your red lines", "As things stand it stays within them, but " + breachClauses(breached) + ".");
+      else add("Your red lines", "It stays within every red line you set, in every situation tested.");
     }
-    else if (breached.length) parts.push("In the base case it stays within the red lines you set, but the " + list(breached.slice(0, 2).map((r) => r.name.toLowerCase() + " scenario")) + (breached.length > 2 ? " (and " + (breached.length - 2) + " more)" : "") + " breach" + (breached.length === 1 ? "es" : "") + " your " + uniq(flat(breached.slice(0, 2).map((r) => r.breaches.map((t) => t.label)))).join(" and ") + ".");
-    else parts.push("It stays within every red line you set across the tested scenarios.");
 
     const dep = R.apprDep.primary;
-    if (dep && dep.label) parts.push("Appreciation dependency is " + dep.label.toLowerCase() + ": " + dep.reason.charAt(0).toLowerCase() + dep.reason.slice(1));
-    if (m.purpose === "mixed" && R.apprDep.home && R.apprDep.financial && R.apprDep.home.label) parts.push("Separately, the utility case is " + (R.utility.label || "unstated").toLowerCase() + ": the two are not netted against each other.");
-    if (R.tradeoff && R.tradeoff.id !== "none") parts.push("The main trade-off: " + R.tradeoff.text.charAt(0).toLowerCase() + R.tradeoff.text.slice(1));
+    if (dep && dep.label) add("Reliance on price growth", cap(dep.label.toLowerCase()) + ". " + dep.reason +
+      (m.purpose === "mixed" && R.apprDep.home && R.apprDep.financial && R.apprDep.home.label ? " Separately, how much you value living there is " + (R.utility.label || "unstated").toLowerCase() + "; the two are judged separately." : ""));
+    if (R.tradeoff && R.tradeoff.id !== "none") add("Main trade-off", R.tradeoff.text);
     const unresolved = [];
-    if (R.execution.open + R.execution.unk) unresolved.push((R.execution.open + R.execution.unk) + " legal/project check" + (R.execution.open + R.execution.unk > 1 ? "s" : ""));
-    if (R.evidence.label === "Insufficient" || R.evidence.label === "Weak") unresolved.push("the strength of the price evidence");
-    if (R.city.insufficient) unresolved.push("city fundamentals");
-    if (unresolved.length) parts.push("Still unresolved: " + list(unresolved) + ".");
-    return parts.join(" ");
+    const openChecks = R.execution.items.filter((x) => x.status !== "resolved").map((x) => x.short || x.label);
+    if (openChecks.length) unresolved.push(openChecks.length <= 3 ? list(openChecks) : openChecks.length + " legal or project checks");
+    if (R.evidence.label === "Insufficient" || R.evidence.label === "Weak") unresolved.push("whether recent sales support the price");
+    if (R.city.insufficient) unresolved.push("anything about the city (none entered)");
+    if (unresolved.length) add("Still open", cap(list(unresolved)) + ".");
+    R.statementParts = parts;
+    return parts.map((x) => x.k + ": " + x.t).join(" ");
+  }
+
+  /* ---------- The answer (v2.0 default path) ------------------------- */
+  // Article 14's four questions, one line each, plus the top risks and what to
+  // check before signing. Everything here is read from the full analysis above.
+
+  // One instruction per legal/project check (shown on the answer page).
+  const CHECK_TEXT = {
+    title_chain: "Verify the title chain and ownership history.",
+    legal_access: "Confirm the road access to the property is legally documented.",
+    encumbrance: "Check for loans, liens or claims on the property.",
+    approvals: "Check the building approvals match what was built.",
+    registration_docs: "Register the sale for the full price paid.",
+    tax_dues: "Confirm property tax and society dues are paid up.",
+    occupancy_cert: "Ask for the occupancy or completion certificate.",
+    society_noc: "Get the society's consent to the transfer.",
+    project_registration: "Check the project's RERA (or equivalent) registration.",
+    land_title: "Verify the project's land title and development rights.",
+    developer_record: "Look up the developer's record of delivering on time.",
+    construction_stage: "See the construction stage for yourself.",
+    project_funding: "Find out how the project is funded until completion.",
+    agreement_terms: "Read the delay-compensation and exit terms in the agreement.",
+  };
+
+  function answer(m, R) {
+    const hh = R.hh;
+    const out = { lead: R.lead || "" };
+
+    // 2. What drives its economics: the monthly gap between owning and renting.
+    const intY1 = m.financed && m.rate !== null && m.n ? sumInterestYear1(m) : 0;
+    const ownerM = m.ownerAnnual / 12;
+    const txM = m.H ? (m.acq + m.fees + m.P * m.exitPct + m.exitTax + m.work) / m.H / 12 : 0;
+    const ownCap = m.P - m.L + m.acq + m.fees + m.work;
+    const oppM = m.opp !== null ? (ownCap * m.opp) / 12 : null;
+    const costM = intY1 / 12 + ownerM + txM + (oppM || 0);
+    const econ = { interestM: intY1 / 12, ownerM, txM, oppM, costM, ownCap, principalM: m.financed ? m.E - intY1 / 12 : 0, years: m.H };
+    if (m.letting && m.R) {
+      econ.mode = "let";
+      econ.rentNetM = hh.rentNetM;
+      econ.emi = m.E;
+      econ.topUpM = m.E + ownerM - hh.rentNetM; // cash the household adds each month
+    } else {
+      econ.mode = "own";
+      econ.rentM = m.altRent || m.Req || null;
+      econ.gapM = econ.rentM ? costM - econ.rentM : null;
+    }
+    out.econ = econ;
+
+    // 3. What the return relies on: price growth needed to beat the alternative.
+    const o = m.opp !== null ? m.opp : 0;
+    let growth;
+    if (m.selfUse && R.rentVsOwn) {
+      growth = { kind: "rent", required: R.rentVsOwn.breakEven };
+    } else if (m.letting || !m.selfUse) {
+      const f = (a) => { const sm = simulate(m, { appr: a }); return sm.eqIRR === null ? -1 : sm.eqIRR; };
+      growth = { kind: "invest", required: solveIncreasing(f, o, -0.25, 0.4) };
+    } else {
+      growth = { kind: "none", required: null };
+    }
+    growth.base = m.base;
+    growth.opp = m.opp;
+    growth.label = R.apprDep.primary ? R.apprDep.primary.label : null;
+    out.growth = growth;
+
+    // 4. What owning does to my finances.
+    const incomeRow = R.stress.find((r) => r.id === "income");
+    const burn = incomeRow && incomeRow.burn ? incomeRow.burn
+      : (m.living !== null ? m.living : 0) + m.existingDS + hh.outflow + (hh.rentStops ? 0 : hh.housingNow);
+    out.finances = {
+      emiPct: m.income && m.financed ? m.E / m.income : null,
+      dsPct: hh.dsPct,
+      savings: hh.L1,
+      burn,
+      months: hh.L1 !== null && burn > 0 ? hh.L1 / burn : null,
+      livingKnown: m.living !== null,
+      outflow: hh.outflow,
+    };
+
+    // Top risks for this case: the first three "struggles if" conditions.
+    out.risks = R.struggles.slice(0, 3);
+
+    // What to check before signing: problems first, then open, then unknown.
+    const ids = ["title_chain", "encumbrance", "approvals", m.uc ? "project_registration" : "occupancy_cert", "legal_access",
+      m.uc ? "land_title" : null, m.uc ? "developer_record" : null, m.uc ? "agreement_terms" : "registration_docs", "tax_dues"].filter(Boolean);
+    const status = (id) => (m.diligenceItems.find((x) => x.id === id) || {}).status || "unknown";
+    const rank = { problem: 0, open: 1, unknown: 2 };
+    const checks = ids.filter((id) => status(id) !== "resolved")
+      .sort((a, b) => rank[status(a)] - rank[status(b)] || ids.indexOf(a) - ids.indexOf(b))
+      .map((id) => ({ id, status: status(id), text: CHECK_TEXT[id] }));
+    if (!R.water.assessed) checks.push({ id: "water", status: "unknown", text: "Find out where the water comes from, and what happens in a dry summer." });
+    else if (R.water.gate.label === "Potential disqualifier" || R.water.gate.label === "Concern") checks.push({ id: "water", status: "open", text: "Settle the water questions: " + R.water.gate.reasons.slice(0, 2).join("; ") + "." });
+    if (R.evidence.label === "Insufficient" || R.evidence.label === "Weak") checks.push({ id: "price", status: "unknown", text: "Find three recent sale prices for similar homes nearby." });
+    out.checks = checks.slice(0, 5);
+    out.checksMore = Math.max(0, checks.length - 5);
+
+    out.gates = R.gates;
+    out.defaults = m.defaulted.slice();
+    return out;
   }
 
   function completeness(m, R) {
@@ -1619,16 +1776,16 @@
     if (R.evidence.label === "Insufficient") withheld.push("price-confidence conclusion");
     if (m.selfUse && !m.Req) withheld.push("rent-v-own comparison");
     if (!m.acqKnown || !m.ownerKnown || !m.exitKnown) withheld.push("complete return and housing-cost figures");
-    if (R.fire.status === "Not assessed") withheld.push("FIRE impact");
+    if (R.fire.status === "Not assessed") withheld.push("effect on financial independence");
     if (R.city.insufficient) withheld.push("city layer");
-    if (m.infl === null) withheld.push("real returns");
+    if (m.infl === null) withheld.push("returns after inflation");
     if (m.living === null) withheld.push("full household cash-flow stress");
     if (m.liquid0 === null || m.fin0 === null) withheld.push("balance sheet");
     return { complete: withheld.length === 0, withheld };
   }
 
   return {
-    run, model, simulate, coreMissing, emi, balanceAfter, monthsToClear, irr, npv, solveIncreasing,
+    run, model, simulate, coreMissing, DEFAULT_COSTS, CHECK_TEXT, emi, balanceAfter, monthsToClear, irr, npv, solveIncreasing,
     rentVsOwn, delayCost, ucCompare, frictionYears, evidence, household, money, pct, months, years,
     DILIGENCE, UTILITY, ENGINES, CITY_SIGNALS, EVIDENCE_RULES, FI_NEUTRAL_YEARS, CCY,
     WATER_SOURCES, WATER_CONTROL, ACCESS_TYPES, ACCESS_DEPS, SERVICES, PROVIDERS, DEST_KINDS, ACCESS_RULES, COMPARE_DIMS, GATE_LABELS,

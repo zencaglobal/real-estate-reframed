@@ -127,8 +127,8 @@
      Paths are always set explicitly; the fragment is never sent. */
   var PREFIX = { hub: "", methodology: "/methodology", xray: "/x-ray", fingerprint: "/fingerprint", worksheet: "/worksheet" }[TOOL] || "";
   var ROUTES = {
-    xray: /^(|method|case\/(frame|property|financing|household|life|redlines|scenarios|review|report)|explore\/(return|housing-cost|leverage|rental|balance-sheet|utility|under-construction|appreciation))$/,
-    fingerprint: /^(|explore|method|country\/(IN|CN|JP|US))$/
+    xray: /^(|method|case\/(numbers|answer|report(\/(summary|profile|compare|thesis|conditions|stress|economics|access|effective|finances|alternative|market|questions|sources))?|refine(\/(decision|location|property|price|access|water|getting-around|construction|legal|loan|household|objective|alternative|redlines|scenarios))?)|explore\/(return|housing-cost|leverage|rental|balance-sheet|utility|under-construction|appreciation))$/,
+    fingerprint: /^(|how-to-read|compare|explore|why-prices-move|method|country\/(IN|CN|JP|US))$/
   };
   var queue = [];
   var pollTimer = null;
